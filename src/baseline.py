@@ -67,8 +67,9 @@ def sanity():
     open(f"{BDIR}/sanity_check.txt", "w").write("\n".join(lines) + "\n"); print("\n".join(lines))
 
 
-def train_fold(fold):
-    os.makedirs(CDIR, exist_ok=True)
+def train_fold(fold, name="unet_raw", builder=lambda: vrs.build("unet"), outdir=None, to_input=None):
+    """Generic trainer, also used by src/pretrained.py (builder = model factory, to_input = channel adaptation)."""
+    outdir = outdir or BDIR; cdir = os.path.join(outdir, "checkpoints"); os.makedirs(cdir, exist_ok=True)
     ids, rgb, gt, fov = vrs.load_all()
     imgs = [vrs.preprocess(r, f, CFG["input"]) for r, f in zip(rgb, fov)]
     folds = json.load(open(f"{vrs.OUT}/folds.json"))["folds"]
@@ -78,12 +79,16 @@ def train_fold(fold):
     # fixed monitoring sets (own RNG, so the training sampler is not affected)
     Xt, Yt = vrs.PatchSampler([imgs[i] for i in tr], [gt[i] for i in tr], [fov[i] for i in tr], 500 + fold).sample(1280)
     Xv, Yv = vrs.PatchSampler([imgs[i] for i in val], [gt[i] for i in val], [fov[i] for i in val], 600 + fold).sample(1280)
-    model = vrs.build("unet"); bs, E, P = CFG["batch_size"], CFG["epochs"], CFG["patches_per_epoch"]
+    if to_input is not None:
+        Xt, Xv = to_input(Xt), to_input(Xv)
+    model = builder(); bs, E, P = CFG["batch_size"], CFG["epochs"], CFG["patches_per_epoch"]
     opt = torch.optim.Adam(model.parameters(), lr=CFG["max_lr"])
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=CFG["max_lr"], total_steps=E * (P // bs))
     hist, best, t0 = [], -1, time.time()
     for ep in range(1, E + 1):
-        model.train(); X, Y = sampler.sample(P); perm = torch.randperm(P); run = 0
+        model.train(); X, Y = sampler.sample(P)
+        if to_input is not None: X = to_input(X)
+        perm = torch.randperm(P); run = 0
         for b in range(P // bs):
             idx = perm[b * bs:(b + 1) * bs]
             opt.zero_grad(); l = vrs.loss_fn(model(X[idx]), Y[idx]); l.backward(); opt.step(); sched.step(); run += l.item()
@@ -93,15 +98,15 @@ def train_fold(fold):
                  val_loss=vl, val_dice_patch=vd, val_dice_image=vimg, lr_end=sched.get_last_lr()[0], time_s=time.time() - t0)
         if vimg > best:
             best = vimg; h["best"] = True
-            torch.save({"state_dict": model.state_dict(), "epoch": ep, "val_dice": vimg, "fold": fold, "config": CFG},
-                       f"{CDIR}/unet_raw_fold{fold}_best.pt")
+            torch.save({"state_dict": model.state_dict(), "epoch": ep, "val_dice": vimg, "fold": fold, "config": CFG, "model_name": name},
+                       f"{cdir}/{name}_fold{fold}_best.pt")
         hist.append(h); print(f"fold {fold} " + " ".join(f"{k}={v:.4f}" if isinstance(v, float) else f"{k}={v}" for k, v in h.items()), flush=True)
-    ck = torch.load(f"{CDIR}/unet_raw_fold{fold}_best.pt"); model.load_state_dict(ck["state_dict"])
+    ck = torch.load(f"{cdir}/{name}_fold{fold}_best.pt"); model.load_state_dict(ck["state_dict"])
     test_m = [vrs.metrics(vrs.predict(model, imgs[i], fov[i]), gt[i], fov[i]) for i in test]
     json.dump({"fold": fold, "train": [ids[i] for i in tr], "val": [ids[i] for i in val], "test": [ids[i] for i in test],
                "history": hist, "best_epoch": ck["epoch"], "best_val_dice": ck["val_dice"],
                "test": [{k: float(v) for k, v in m.items()} for m in test_m]},
-              open(f"{BDIR}/history_fold{fold}.json", "w"), indent=1)
+              open(f"{outdir}/history_fold{fold}.json" if name == "unet_raw" else f"{outdir}/{name}_history_fold{fold}.json", "w"), indent=1)
 
 
 def summary():

@@ -1,0 +1,3 @@
+resnet18: mean diff +0.0030, improved 15/20, wilcoxon p=0.261
+mobilenetv2: mean diff -0.0014, improved 7/20, wilcoxon p=0.245
+efficientnet_b0: mean diff +0.0032, improved 17/20, wilcoxon p=0.030

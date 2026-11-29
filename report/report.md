@@ -29,8 +29,8 @@ For this report we used claude antrophic to reduce writing errors. 30% of AI was
 
 * **Dataset subset:** only the 20 DRIVE *training* images, because they are the only ones with vessel annotations (first observer). The 20 test images are not used. Performance is estimated with 5-fold cross-validation split by image.
 * **Classes:** two classes only (vessel vs. background). Artery/vein classification, the optic disc and lesions are not segmented.
-* **Experiments:** 2 architectures (U-Net, residual U-Net) × 2 preprocessing variants (raw, CLAHE) = 4 configurations, all trained and tested on the same folds.
-* **Model size and training budget:** small networks (about 0.5M parameters) trained for 8 short epochs on a CPU.
+* **Experiments:** 2 architectures (U-Net, residual U-Net) × 2 preprocessing variants (raw, CLAHE) = 4 configurations trained from scratch, plus 3 U-Nets with ImageNet-pretrained encoders (ResNet-18, MobileNetV2, EfficientNet-B0), all trained and tested on the same folds.
+* **Model size and training budget:** small networks (about 0.5M parameters from scratch, 2–4M with a pretrained encoder) trained for 8 short epochs on a CPU.
 * **Evaluation:** Dice, sensitivity and precision inside the FOV, plus sensitivity per vessel width class (thin, medium, thick).
 * **Not included:** other datasets (e.g. STARE, CHASE_DB1), clinical diagnosis, and extensive hyperparameter tuning (only the number of epochs and the threshold are selected on a validation split).
 
@@ -42,7 +42,7 @@ The project was carried out by a group of three students. Mariami Tchikadze led 
 |---|---|---|
 | Dataset preparation (download, checking images and masks, image-level fold split) | Mariami Tchikadze | Berke Aytar, Ege Arda Midilli |
 | Model implementation (U-Net, residual U-Net, preprocessing, patch sampling) | Mariami Tchikadze | Berke Aytar, Ege Arda Midilli |
-| Experiments (training the 4 configurations with 5-fold cross-validation) | Mariami Tchikadze | Berke Aytar, Ege Arda Midilli |
+| Experiments (training the 4 scratch configurations and the 3 pretrained encoders with 5-fold cross-validation) | Mariami Tchikadze | Berke Aytar, Ege Arda Midilli |
 | Evaluation (metrics, statistical tests, vessel-width analysis, figures) | Mariami Tchikadze | Berke Aytar, Ege Arda Midilli |
 | Reporting | Mariami Tchikadze | Berke Aytar, Ege Arda Midilli |
 | Presentation | Mariami Tchikadze | Berke Aytar, Ege Arda Midilli |
@@ -157,7 +157,7 @@ The checks show a clean dataset: no missing, corrupted or duplicated files, and 
 
 **Image size and masks.** The images are used at their native size of 584 × 565 px; nothing is resized. The vessel and FOV masks are therefore never interpolated (if resizing were needed, the masks would have to use nearest-neighbour interpolation to stay binary). The masks are only binarised (value > 0 → 1). At test time the image is padded by reflection so that the 48 × 48 sliding window fits, and the prediction is cropped back to 584 × 565.
 
-**No pretrained models.** Both networks are trained from scratch with random initialisation. There is therefore no required input size, channel order (RGB/BGR) or ImageNet normalisation to follow; the input is a single normalised green channel.
+**Input format for scratch and pretrained models.** The U-Net and residual U-Net (Sections 5.2–5.3) are trained from scratch, so they take the single normalised green channel directly. The pretrained encoders of Section 5.4 were trained on ImageNet and expect a 3-channel RGB image with ImageNet normalisation, which maps each channel to roughly zero mean and unit variance. For these models the same normalised green channel (already mean 0 and standard deviation 1 inside the FOV) is **replicated to 3 channels** inside the model, so it has the scale the encoder expects. We keep the green channel instead of switching to RGB so that every model receives exactly the same information and only the network differs. The 48 × 48 patch size is kept; the pretrained encoders are used with 4 down-sampling steps so that 48 is divisible by the total stride (16).
 
 **Patches and augmentation.** Training uses random 48 × 48 patches centred inside the FOV, cut from the training images of the fold only (Section 4). Half of the patch centres are placed on vessel pixels to reduce the class imbalance. Each patch is augmented with a random 90° rotation (0°, 90°, 180° or 270°) and a random horizontal flip. The same transform is applied to the image patch and its mask patch in the same code line, so they stay aligned. New patches are drawn every epoch (8 epochs of 6,400 patches). **Augmentation is applied only to training patches**: validation and test images are predicted without any augmentation.
 
@@ -241,6 +241,24 @@ Figure 3 shows the processed images. CLAHE clearly increases the local contrast 
 
 The baseline reference result is a test **Dice of 0.790 ± 0.031**, which agrees with the U-Net / raw result of the main experiment (0.789, Section 6.1).
 
+## 5.4 Pretrained encoders
+
+To test whether ImageNet pre-training helps, we compared three pretrained CNN encoders inside one common segmentation framework: a **U-Net decoder from the `segmentation_models_pytorch` library**, with the encoders and weights from `timm` (`src/pretrained.py`).
+
+| Encoder | ImageNet weights (timm) | Parameters (whole U-Net) |
+|---|---|---|
+| ResNet-18 | `resnet18.a1_in1k` | 3.57 M |
+| MobileNetV2 (width 1.0) | `mobilenetv2_100.ra_in1k` | 2.27 M |
+| EfficientNet-B0 | `efficientnet_b0.ra_in1k` | 4.08 M |
+
+*Table 11. Pretrained encoders. These three were chosen because they are light enough for CPU training; larger options such as ResNet-50, DenseNet-121 or VGG-16 were not used for this reason.*
+
+* **What is pretrained:** only the **encoder** is initialised with ImageNet classification weights (all encoder weights were loaded; this is checked in the code). The decoder and the segmentation head are randomly initialised. The whole network is fine-tuned; no layer is frozen.
+* **Framework:** U-Net decoder with 4 levels (decoder channels 128-64-32-16); the encoders are cut after 4 down-sampling steps so that the 48 × 48 patches fit (Section 5.1).
+* **Input:** the normalised green channel replicated to 3 channels (Section 5.1).
+* **Same protocol as the baseline:** the same folds and validation images (Section 4), the same patches, loss, optimizer, learning-rate schedule, batch size and 8-epoch budget (Table 9), the same selection metric (full-image validation Dice) and best-checkpoint saving, and the same test metrics. Only the network changes.
+* **Compute budget:** 15 training runs (3 encoders × 5 folds) on a 4-core CPU, 4 runs in parallel with one thread each; about 13–15 minutes per run and about 70 minutes in total. The ImageNet weight files had to be downloaded from the timm GitHub releases because the Hugging Face hub was not reachable from the training machine.
+
 # 6. Results
 
 ## 6.1 Overall accuracy
@@ -300,15 +318,38 @@ To follow the training / validation / test protocol of Section 4, every configur
 
 The validation set mostly selected the last or nearly the last epoch and a threshold close to 0.5. With these selected settings the test Dice (0.788–0.789) is practically the same as with the fixed settings (0.788–0.791) and as in the main experiment (Table in 6.1, 0.788–0.791); the differences are below 0.002 Dice, much smaller than the variation between folds. This confirms that the fixed settings used in the main experiment were reasonable and that the reported test results are not inflated by choosing settings on the test images. The conclusions of Sections 6.1–6.3 do not change.
 
+## 6.5 Pretrained encoders vs. the baseline
+
+| Model | Pretrained | Parameters | Best epoch (mean) | Validation Dice | Test Dice | Test sensitivity | Test precision |
+|---|---|---|---|---|---|---|---|
+| U-Net from scratch (baseline) | no | 0.48 M | 7.2 | 0.7864 | 0.7896 ± 0.0307 | 0.7958 | 0.7967 |
+| U-Net + ResNet-18 | encoder | 3.57 M | 7.2 | 0.7930 | 0.7925 ± 0.0260 | 0.7937 | 0.8041 |
+| U-Net + MobileNetV2 | encoder | 2.27 M | 6.4 | 0.7931 | 0.7882 ± 0.0248 | 0.7910 | 0.8011 |
+| U-Net + EfficientNet-B0 | encoder | 4.08 M | 7.8 | **0.7964** | **0.7928 ± 0.0260** | 0.7973 | 0.8019 |
+
+*Table 12. Pretrained encoders compared with the baseline, all with the best validation checkpoint; mean ± standard deviation over the 5 test folds (`results/pretrained/comparison.csv`).*
+
+| Comparison (per-image test Dice, n = 20) | Mean difference | Images improved | Wilcoxon p |
+|---|---|---|---|
+| ResNet-18 − baseline | +0.0030 | 15 / 20 | 0.261 |
+| MobileNetV2 − baseline | −0.0014 | 7 / 20 | 0.245 |
+| EfficientNet-B0 − baseline | +0.0032 | 17 / 20 | 0.030* |
+
+*Table 13. Paired comparison with the baseline. \*Not significant after Bonferroni correction for three comparisons (threshold 0.017).*
+
+![Mean full-image validation Dice per epoch for the baseline and the three pretrained encoders](../figures/fig6_pretrained_val_curves.png)
+
+**Interpretation.** Pre-training mainly speeds up learning: after the first epoch the pretrained models already reach a validation Dice of about 0.73–0.74, compared with 0.66 for the baseline, and they stay ahead during training. At the end of the 8-epoch budget the difference is small. ResNet-18 and EfficientNet-B0 improve the test Dice by about 0.003 and are slightly more stable across folds (std 0.026 vs. 0.031); EfficientNet-B0 is better on 17 of 20 images, but the gain is not significant after correction. MobileNetV2 is on the level of the baseline. The pretrained models also need 5–8 times more parameters. A likely reason for the small gain is the domain gap: ImageNet features are learned from natural RGB photographs, whereas our input is a single green channel of a fundus image where the target structures are thin lines a few pixels wide, so most of what the model needs is learned during fine-tuning anyway.
+
 # 7. Limitations
 
 * Only 20 images are available (4 per fold), so differences below about 0.01 Dice cannot be resolved.
 * We used one random outer split, one random inner validation split and one random seed per fold.
-* The networks are small (about 0.5M parameters) and were trained for a short time, so the comparison between models applies to this training budget.
+* The networks are small (about 0.5M parameters for the scratch models, 2–4M for the pretrained ones) and were trained for a short time on a CPU, so the comparison between models applies to this training budget. Larger pretrained encoders (e.g. ResNet-50) were not tested.
 * The main experiment used a fixed threshold of 0.5 and 8 epochs. Selecting them on a validation split (Section 6.4) gave the same results, but other hyperparameters (learning rate, patch size, network width) were not tuned.
 * Only one annotator is available, and the thinnest vessels are the most subjective.
 * A pixel-wise sensitivity is strict for 1–2 px vessels; a tolerance-based metric would be fairer.
 
 # 8. Conclusion
 
-With image-level cross-validation on DRIVE, the patch-based U-Net reaches a Dice of about 0.79. The residual U-Net and CLAHE preprocessing did not change this in a meaningful way; CLAHE gave only a small gain in AUC and in thin-vessel sensitivity. Narrow vessels remain the main weakness of all models: they are under a third of the vessel pixels but over half of the missed ones.
+With image-level cross-validation on DRIVE, the patch-based U-Net reaches a Dice of about 0.79. The residual U-Net and CLAHE preprocessing did not change this in a meaningful way; CLAHE gave only a small gain in AUC and in thin-vessel sensitivity. ImageNet-pretrained encoders (ResNet-18, MobileNetV2, EfficientNet-B0) learn faster than the scratch baseline but improve the final test Dice only slightly (at most +0.003, 0.793 vs. 0.790), which is not statistically significant. Narrow vessels remain the main weakness of all models: they are under a third of the vessel pixels but over half of the missed ones.

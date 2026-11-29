@@ -12,6 +12,7 @@ U-Net vs. residual U-Net, with and without CLAHE contrast enhancement, evaluated
 | `src/explore_data.py` | Dataset exploration and quality checks (counts, class balance, duplicates, image–mask match) |
 | `src/check_preprocessing.py` | Preprocessing checks (normalisation, image–mask consistency under augmentation) and figure |
 | `src/baseline.py` | Baseline U-Net: sanity trial, training with train/val curves, best checkpoint by validation Dice |
+| `src/pretrained.py` | U-Net with ImageNet-pretrained encoders (ResNet-18, MobileNetV2, EfficientNet-B0), same protocol as the baseline |
 | `src/validate.py` | Nested validation: 13 train / 3 validation images inside each fold, epoch and threshold selection |
 | `src/analyze.py` | Metrics tables, vessel-width analysis, statistical tests, figures |
 | `results/` | Fold assignment, per-image metrics, summary tables, training log |
@@ -32,12 +33,23 @@ data/training/mask/21_training_mask.gif ... 40_training_mask.gif
 ## Setup
 
 ```bash
-pip install numpy opencv-python torch pillow pandas matplotlib scipy scikit-image scikit-learn
+pip install numpy opencv-python torch pillow pandas matplotlib scipy scikit-image scikit-learn segmentation-models-pytorch timm
 ```
 
 ## Data partitions
 
 Image-level 5-fold cross-validation on the 20 labelled training images (`results/folds.json`). Inside each fold, 3 of the 16 development images are a validation set for epoch and threshold selection; the 4 test images are used only for the final evaluation. Patches are extracted after the split, from training images only.
+
+## Pretrained weights
+
+`src/pretrained.py` expects the timm ImageNet weight files in `weights/` (not committed):
+
+```
+mkdir -p weights && cd weights
+curl -LO https://github.com/huggingface/pytorch-image-models/releases/download/v0.1-rsb-weights/resnet18_a1_0-d63eafa0.pth
+curl -LO https://github.com/huggingface/pytorch-image-models/releases/download/v0.1-weights/mobilenetv2_100_ra-b33bc2c4.pth
+curl -LO https://github.com/huggingface/pytorch-image-models/releases/download/v0.1-weights/efficientnet_b0_ra-3dd342df.pth
+```
 
 ## Running
 
@@ -47,6 +59,8 @@ python3 src/check_preprocessing.py                 # preprocessing checks and fi
 python3 src/baseline.py sanity                     # small trial: shapes, labels, loss, output format
 for k in 0 1 2 3 4; do python3 src/baseline.py train --fold $k; done
 python3 src/baseline.py summary                    # curves figure, results/baseline/baseline_summary.csv
+for e in resnet18 mobilenetv2 efficientnet_b0; do for k in 0 1 2 3 4; do python3 src/pretrained.py train --enc $e --fold $k; done; done
+python3 src/pretrained.py summary                  # results/pretrained/comparison.csv
 python3 src/vrs.py run --epochs 8 --patches 6400   # 4 configurations x 5 folds, writes to results/
 python3 src/analyze.py                             # tables and figures, writes to results/ and figures/
 for c in unet_raw unet_clahe resunet_raw resunet_clahe; do python3 src/validate.py --cfg $c; done

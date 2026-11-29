@@ -1,0 +1,5 @@
+model,pretrained,params,folds,best_epoch,val_dice,test_dice,test_dice_std,test_sens,test_prec,per_fold_dice,time_min
+U-Net from scratch (baseline),no,482449,5,7.2000,0.7864,0.7896,0.0307,0.7958,0.7967,0.8079 0.8246 0.7384 0.8049 0.7720,12.3894
+U-Net + ResNet-18 encoder,encoder (ImageNet),3574161,5,7.2000,0.7930,0.7925,0.0260,0.7937,0.8041,0.8054 0.8246 0.7526 0.8069 0.7731,14.6394
+U-Net + MobileNetV2 encoder,encoder (ImageNet),2271313,5,6.4000,0.7931,0.7882,0.0248,0.7910,0.8011,0.8027 0.8133 0.7466 0.8051 0.7733,12.5461
+U-Net + EfficientNet-B0 encoder,encoder (ImageNet),4082637,5,7.8000,0.7964,0.7928,0.0260,0.7973,0.8019,0.8024 0.8258 0.7529 0.8086 0.7742,15.2053
