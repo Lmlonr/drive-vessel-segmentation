@@ -9,6 +9,7 @@ U-Net vs. residual U-Net, with and without CLAHE contrast enhancement, evaluated
 | Folder | Contents |
 |---|---|
 | `src/vrs.py` | Preprocessing, patch sampling, U-Net / residual U-Net, training and cross-validation |
+| `src/explore_data.py` | Dataset exploration and quality checks (counts, class balance, duplicates, image–mask match) |
 | `src/analyze.py` | Metrics tables, vessel-width analysis, statistical tests, figures |
 | `results/` | Fold assignment, per-image metrics, summary tables, training log |
 | `figures/` | Figures used in the report |
@@ -34,6 +35,7 @@ pip install numpy opencv-python torch pillow pandas matplotlib scipy scikit-imag
 ## Running
 
 ```bash
+python3 src/explore_data.py                        # dataset statistics and checks
 python3 src/vrs.py run --epochs 8 --patches 6400   # 4 configurations x 5 folds, writes to results/
 python3 src/analyze.py                             # tables and figures, writes to results/ and figures/
 ```

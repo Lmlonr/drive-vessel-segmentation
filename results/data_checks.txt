@@ -1,0 +1,13 @@
+images: 20; with manual mask: 20; with FOV mask: 20
+decode errors: 0
+image sizes: [(584, 565)]
+all mask shapes match image: True
+manual mask values: ['0 255']; FOV mask values: ['0 255']
+exact duplicate images (md5): 0
+most similar pair (green channel inside common FOV, 128x128): ('29', '40') r=0.780
+vessel % in FOV: mean 12.54, min 8.74, max 16.78
+vessel % of whole image: mean 8.63, min 6.03, max 11.59
+pooled inside FOV: vessel 12.54%, background 87.46%, ratio 1:7.0
+FOV % of image: mean 68.81
+vessel pixels outside FOV: total 200
+vessels darker than their 3-px neighbourhood (green): 20/20 images; mean local contrast aligned 10.7, mask shifted 10 px -0.9; aligned > shifted in 20/20 images

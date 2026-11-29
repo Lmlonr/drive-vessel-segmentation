@@ -17,7 +17,7 @@ For this report we used claude antrophic to reduce writing errors. 30% of AI was
 
 **Expected output.** A vessel probability map with the same size as the input image (one value between 0 and 1 per pixel). It is thresholded at 0.5 to give a binary vessel mask: 1 = vessel, 0 = background. The mask is compared with the manual annotation inside the FOV only.
 
-**Task type.** Binary, pixel-wise semantic segmentation. Every pixel is assigned to one of two classes, *vessel* or *background*. The classes are strongly imbalanced: vessels are only about 7–9% of the pixels in each image.
+**Task type.** Binary, pixel-wise semantic segmentation. Every pixel is assigned to one of two classes, *vessel* or *background*. The classes are strongly imbalanced: vessels are only about 12.5% of the pixels inside the field of view (about 1 vessel pixel for every 7 background pixels).
 
 **Questions studied.**
 
@@ -65,7 +65,55 @@ The project was carried out by a group of three students. Mariami Tchikadze led 
 
 # 3. Data
 
-We used the DRIVE dataset (downloaded from the official challenge page). It has 40 colour fundus images (584 × 565 px) with a field-of-view (FOV) mask for each image. Only the 20 training images have vessel annotations (one observer); the 20 test images have none. For this reason all experiments use the 20 labeled training images with cross-validation. Vessels cover about 7–9% of the pixels in each image.
+## 3.1 Source and usage
+
+We used the **DRIVE** (Digital Retinal Images for Vessel Extraction) dataset, documented on its official challenge page (<https://drive.grand-challenge.org/>) and in Staal et al., "Ridge-based vessel segmentation in color images of the retina", *IEEE Transactions on Medical Imaging* 23(4), 2004. The images come from a diabetic retinopathy screening programme in the Netherlands and were taken with a Canon CR5 non-mydriatic 3CCD camera with a 45° field of view. The dataset may be used for research and teaching, and publications that use it must cite the paper above.
+
+According to the dataset documentation, the vessels were traced by observers trained by an experienced ophthalmologist, who marked a pixel as vessel when they were at least 70% certain. The 40 images are split into 20 training and 20 test images. Each image comes with a binary field-of-view (FOV) mask. The training images have one manual vessel segmentation (first observer); the test-set annotations are kept for the challenge and are not released with it. For this reason all experiments use the 20 labeled training images with cross-validation (Section 4).
+
+## 3.2 Dataset properties
+
+| Property | Value |
+|---|---|
+| Samples used | 20 colour fundus images (ids 21–40) |
+| Image size | 584 × 565 px, RGB, 8 bits per channel (TIFF) |
+| Labels | 1 manual vessel mask per image (GIF, values 0/255) and 1 FOV mask (GIF, values 0/255) |
+| Classes | 2: vessel, background |
+| Field of view | 68.8% of the image on average |
+| Vessel pixels inside the FOV | mean 12.5% (min 8.7%, max 16.8%) |
+| Vessel pixels in the whole image | mean 8.6% (min 6.0%, max 11.6%) |
+| Class ratio inside the FOV (pooled) | 12.5% vessel / 87.5% background, about 1 : 7 |
+
+*Table 3. DRIVE training set, measured with `src/explore_data.py`.*
+
+Figure 1 shows three representative images: the images with the lowest, the median and the highest vessel fraction. Figure 2 shows the class balance for every image.
+
+![Representative training images: RGB image, green channel, manual vessel mask and overlay (lowest, median and highest vessel fraction)](../figures/fig0_dataset_examples.png)
+
+![Vessel pixels as a percentage of the FOV for each training image](../figures/fig0b_class_balance.png)
+
+The green channel shows the vessels with the highest contrast, which is why the models use it (Section 4). The images differ visibly in brightness and in the position of the optic disc, and the thinnest branches are only 1–2 px wide.
+
+## 3.3 Data quality checks
+
+Before training we checked the 20 training images with `src/explore_data.py`. The per-image results are in `results/data_summary.csv` and `results/data_checks.txt`.
+
+| Check | Method | Result |
+|---|---|---|
+| Missing labels | Every image has a manual mask and a FOV mask with the matching id | 20/20 complete, none missing |
+| Corrupted files | Every file fully decoded | 0 errors |
+| Image–mask size | Image, manual mask and FOV mask have the same height and width | 20/20 match (584 × 565) |
+| Label values | Unique values in the masks | Only 0 and 255 (binary) |
+| Duplicates | MD5 hash of the files; correlation of down-sampled green channels inside the FOV | No exact duplicates; highest correlation between two different images is 0.78 (images 29 and 40), so no near-duplicates |
+| Image matches its mask | Annotated vessels must be darker than the pixels right next to them in the green channel; repeated with the mask shifted by 10 px | Vessels are darker in 20/20 images (mean local contrast 10.7 grey levels); with the shifted mask the contrast disappears (−0.9), so every mask lies on the vessels of its own image |
+| Labels outside the FOV | Vessel pixels where the FOV mask is 0 | 200 pixels in total (about 10 per image, at the FOV border); negligible, and all metrics are computed inside the FOV only |
+| Class imbalance | Vessel share inside the FOV | About 1 : 7 (vessel : background); handled by vessel-centred patch sampling and the soft Dice term in the loss |
+
+*Table 4. Data quality checks.*
+
+The checks show a clean dataset: no missing, corrupted or duplicated files, and every mask matches its image. The main property to handle is the class imbalance.
+
+*Provenance note:* the official portal requires registration, so the exploration in this section was run on a public copy of the DRIVE training folder from GitHub. All 60 files loaded with the expected names, sizes and binary values, and every mask matched its image.
 
 # 4. Methods
 
