@@ -1,0 +1,8 @@
+[imp_pw3] fold 4 ep 1 stage 1 trainable 482449/482449 val_dice 0.5830 (74s)
+[imp_pw3] fold 4 ep 2 stage 1 trainable 482449/482449 val_dice 0.7426 (144s)
+[imp_pw3] fold 4 ep 3 stage 1 trainable 482449/482449 val_dice 0.7876 (218s)
+[imp_pw3] fold 4 ep 4 stage 1 trainable 482449/482449 val_dice 0.7939 (288s)
+[imp_pw3] fold 4 ep 5 stage 1 trainable 482449/482449 val_dice 0.8003 (362s)
+[imp_pw3] fold 4 ep 6 stage 1 trainable 482449/482449 val_dice 0.8032 (430s)
+[imp_pw3] fold 4 ep 7 stage 1 trainable 482449/482449 val_dice 0.8029 (498s)
+[imp_pw3] fold 4 ep 8 stage 1 trainable 482449/482449 val_dice 0.8028 (567s)

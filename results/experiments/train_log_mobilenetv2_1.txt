@@ -1,0 +1,8 @@
+[tl_mobilenetv2] fold 1 ep 1 stage 1 trainable 459601/2271313 val_dice 0.7118 (83s)
+[tl_mobilenetv2] fold 1 ep 2 stage 1 trainable 459601/2271313 val_dice 0.7388 (160s)
+[tl_mobilenetv2] fold 1 ep 3 stage 1 trainable 459601/2271313 val_dice 0.7395 (233s)
+[tl_mobilenetv2] fold 1 ep 4 stage 1 trainable 459601/2271313 val_dice 0.7413 (310s)
+[tl_mobilenetv2] fold 1 ep 5 stage 2 trainable 986337/2271313 val_dice 0.7330 (404s)
+[tl_mobilenetv2] fold 1 ep 6 stage 2 trainable 986337/2271313 val_dice 0.7364 (488s)
+[tl_mobilenetv2] fold 1 ep 7 stage 2 trainable 986337/2271313 val_dice 0.7385 (575s)
+[tl_mobilenetv2] fold 1 ep 8 stage 2 trainable 986337/2271313 val_dice 0.7390 (664s)

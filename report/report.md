@@ -259,6 +259,43 @@ To test whether ImageNet pre-training helps, we compared three pretrained CNN en
 * **Same protocol as the baseline:** the same folds and validation images (Section 4), the same patches, loss, optimizer, learning-rate schedule, batch size and 8-epoch budget (Table 9), the same selection metric (full-image validation Dice) and best-checkpoint saving, and the same test metrics. Only the network changes.
 * **Compute budget:** 15 training runs (3 encoders × 5 folds) on a 4-core CPU, 4 runs in parallel with one thread each; about 13–15 minutes per run and about 70 minutes in total. The ImageNet weight files had to be downloaded from the timm GitHub releases because the Hugging Face hub was not reachable from the training machine.
 
+## 5.5 Transfer learning in two stages and controlled improvements
+
+**Checkpoint source and pretraining data.** All three encoders use ImageNet-1k classification weights from the `timm` library, downloaded from its official GitHub releases: `resnet18_a1_0-d63eafa0.pth`, `mobilenetv2_100_ra-b33bc2c4.pth` and `efficientnet_b0_ra-3dd342df.pth`. ImageNet consists of natural photographs collected from the web; it contains no retinal fundus images and no DRIVE images, so none of our validation or test images were seen during pre-training.
+
+**Two-stage transfer learning.** For each encoder we trained the same U-Net as in Section 5.4 in two stages, with the same 8-epoch budget as before (`python3 src/experiments.py tl`):
+
+| Stage | Epochs | Trained layers | Frozen layers | Learning rate (one-cycle max) |
+|---|---|---|---|---|
+| 1. Frozen encoder | 1–4 | decoder + segmentation head | whole encoder | 2 × 10⁻³ |
+| 2. Fine-tuning | 5–8 | decoder + head + the two deepest encoder levels (ResNet-18: `layer2`, `layer3`; MobileNetV2 and EfficientNet-B0: `blocks.2`–`blocks.4`) | stem and early blocks (ResNet-18: `conv1`, `layer1`; others: `conv_stem`, `blocks.0`–`blocks.1`) | 2 × 10⁻⁴ (10× smaller) |
+
+*Table 14. Layers trained in each stage.*
+
+| Encoder | Trainable parameters, stage 1 | Trainable parameters, stage 2 | Total |
+|---|---|---|---|
+| ResNet-18 | 0.79 M | 3.42 M | 3.57 M |
+| MobileNetV2 | 0.46 M | 0.99 M | 2.27 M |
+| EfficientNet-B0 | 0.49 M | 1.32 M | 4.08 M |
+
+*Table 15. Trainable parameters per stage.*
+
+**Normalisation layers.** Frozen encoder parts are not only excluded from the optimizer: their BatchNorm layers are also kept in **evaluation mode**, so their running mean and variance stay at the ImageNet values and are not changed by our small batches of vessel patches. When a block is unfrozen in stage 2, its BatchNorm layers switch to training mode and are updated together with the weights. The decoder BatchNorm layers are always trained.
+
+**Input differences.** As in Section 5.4, the pretrained models receive the normalised green channel replicated to 3 channels, the scratch models a single channel; patch size (48 × 48), sampling and augmentation are the same for all models.
+
+**One-factor-at-a-time improvements.** On the baseline U-Net (from scratch, raw input) we changed exactly one factor at a time and kept everything else as in Table 9 (`python3 src/experiments.py imp`):
+
+| Variant | Single change compared with the baseline |
+|---|---|
+| Extra augmentation | in addition to flips and rotations, random intensity changes on training patches: contrast × 0.8–1.2, brightness ± 0.2, a mild non-linear (gamma-like) curve and Gaussian noise (σ = 0.05) |
+| Class weighting | the BCE term weights vessel pixels 3× (`pos_weight = 3`); soft Dice term unchanged |
+| Tversky loss | BCE + Tversky loss (α = 0.3 for false positives, β = 0.7 for false negatives) instead of BCE + soft Dice, to penalise missed vessels, which are mostly thin, more strongly |
+
+*Table 16. Improvement variants.*
+
+All runs use the same folds, validation images, test images, metrics, selection metric and best-checkpoint rule as the baseline. In addition we report the sensitivity for thin vessels (1–2 px, Section 5.2) on the test images, because thin vessels are the main weakness found in Section 6.3. In total these experiments needed 30 training runs (about 1.5–2 hours on the 4-core CPU).
+
 # 6. Results
 
 ## 6.1 Overall accuracy
@@ -341,6 +378,46 @@ The validation set mostly selected the last or nearly the last epoch and a thres
 
 **Interpretation.** Pre-training mainly speeds up learning: after the first epoch the pretrained models already reach a validation Dice of about 0.73–0.74, compared with 0.66 for the baseline, and they stay ahead during training. At the end of the 8-epoch budget the difference is small. ResNet-18 and EfficientNet-B0 improve the test Dice by about 0.003 and are slightly more stable across folds (std 0.026 vs. 0.031); EfficientNet-B0 is better on 17 of 20 images, but the gain is not significant after correction. MobileNetV2 is on the level of the baseline. The pretrained models also need 5–8 times more parameters. A likely reason for the small gain is the domain gap: ImageNet features are learned from natural RGB photographs, whereas our input is a single green channel of a fundus image where the target structures are thin lines a few pixels wide, so most of what the model needs is learned during fine-tuning anyway.
 
+## 6.6 Transfer-learning stages and controlled improvements
+
+**Frozen encoder vs. fine-tuning.**
+
+| Encoder | Val Dice, best in stage 1 (frozen) | Val Dice, best in stage 2 (later blocks fine-tuned) | Val Dice, full fine-tuning (Section 6.5) | Test Dice, two-stage | Test Dice, full fine-tuning |
+|---|---|---|---|---|---|
+| ResNet-18 | 0.7856 | 0.7893 | **0.7930** | 0.7879 ± 0.0260 | 0.7925 ± 0.0260 |
+| MobileNetV2 | 0.7831 | 0.7850 | **0.7931** | 0.7841 ± 0.0293 | 0.7882 ± 0.0248 |
+| EfficientNet-B0 | 0.7752 | 0.7776 | **0.7964** | 0.7828 ± 0.0231 | 0.7928 ± 0.0260 |
+
+*Table 17. Validation Dice is the mean over the 5 folds of the best epoch within each stage; test Dice uses the best checkpoint over all 8 epochs (`results/experiments/summary.csv`).*
+
+With a frozen ImageNet encoder, training only the decoder already gives a validation Dice of 0.775–0.786, close to the baseline trained from scratch (0.786). Unfreezing the two deepest encoder levels with a 10× smaller learning rate improves the validation Dice in every encoder, but only slightly (+0.002 to +0.004), and in 12 of 15 runs the best checkpoint came from stage 2. Fine-tuning the whole network from the start with the normal learning rate (Section 6.5) is better than the two-stage schedule for all three encoders, by 0.004–0.019 validation Dice. With an equal budget of 8 epochs, spending half of it with a frozen encoder leaves too little time to adapt the ImageNet features to thin vessels in a single green channel, which are far from natural images.
+
+**One-factor-at-a-time improvements (baseline U-Net from scratch).**
+
+| Variant | Val Dice | Test Dice | Test sensitivity | Test precision | Thin-vessel sensitivity (1–2 px) |
+|---|---|---|---|---|---|
+| Baseline (BCE + soft Dice) | **0.7864** | **0.7896 ± 0.0307** | 0.7958 | 0.7967 | 0.627 |
+| + extra intensity augmentation | 0.7855 | 0.7860 ± 0.0311 | 0.8079 | 0.7821 | 0.647 |
+| + class weighting (pos_weight 3) | 0.7798 | 0.7808 ± 0.0345 | **0.8452** | 0.7380 | **0.694** |
+| BCE + Tversky loss (0.3 / 0.7) | 0.7840 | 0.7825 ± 0.0324 | 0.8271 | 0.7548 | 0.678 |
+
+*Table 18. One factor changed at a time; everything else as in Table 9.*
+
+None of the three changes increased the validation Dice. Class weighting and the Tversky loss do what they are designed for: they make the model find more vessels, especially thin ones (thin-vessel sensitivity 0.627 → 0.694 with class weighting and 0.678 with Tversky), but they also produce more false positives, so precision drops more than sensitivity rises and Dice falls slightly. Extra intensity augmentation has almost no effect on Dice (−0.001 on validation) and a small positive effect on sensitivity. These variants are therefore useful if missing thin vessels is more costly than false alarms, but they do not improve the main metric.
+
+**Final model selection (validation only).** We choose the final models by validation Dice, without assuming that transfer learning must win:
+
+| Rank | Model | Val Dice | Test Dice |
+|---|---|---|---|
+| 1 | U-Net + EfficientNet-B0, full fine-tuning | **0.7964** | 0.7928 ± 0.0260 |
+| 2 | U-Net + MobileNetV2, full fine-tuning | 0.7931 | 0.7882 ± 0.0248 |
+| 3 | U-Net + ResNet-18, full fine-tuning | 0.7930 | 0.7925 ± 0.0260 |
+| – | Best model from scratch: baseline U-Net | 0.7864 | 0.7896 ± 0.0307 |
+
+*Table 19. Final selection by validation Dice. Test Dice is shown only to report the chosen models; it was not used for the selection.*
+
+The selected final model is the **U-Net with an ImageNet-pretrained EfficientNet-B0 encoder, fully fine-tuned**. Its advantage over the best scratch model is small (+0.010 validation Dice, +0.003 test Dice, not statistically significant, Section 6.5), so the scratch U-Net, with 8 times fewer parameters, remains a strong and cheaper alternative. Among the scratch models, the original baseline configuration stays the best on validation.
+
 # 7. Limitations
 
 * Only 20 images are available (4 per fold), so differences below about 0.01 Dice cannot be resolved.
@@ -352,4 +429,4 @@ The validation set mostly selected the last or nearly the last epoch and a thres
 
 # 8. Conclusion
 
-With image-level cross-validation on DRIVE, the patch-based U-Net reaches a Dice of about 0.79. The residual U-Net and CLAHE preprocessing did not change this in a meaningful way; CLAHE gave only a small gain in AUC and in thin-vessel sensitivity. ImageNet-pretrained encoders (ResNet-18, MobileNetV2, EfficientNet-B0) learn faster than the scratch baseline but improve the final test Dice only slightly (at most +0.003, 0.793 vs. 0.790), which is not statistically significant. Narrow vessels remain the main weakness of all models: they are under a third of the vessel pixels but over half of the missed ones.
+With image-level cross-validation on DRIVE, the patch-based U-Net reaches a Dice of about 0.79. The residual U-Net and CLAHE preprocessing did not change this in a meaningful way; CLAHE gave only a small gain in AUC and in thin-vessel sensitivity. ImageNet-pretrained encoders (ResNet-18, MobileNetV2, EfficientNet-B0) learn faster than the scratch baseline but improve the final test Dice only slightly (at most +0.003, 0.793 vs. 0.790), which is not statistically significant. Freezing the encoder first and fine-tuning only its later blocks was worse than full fine-tuning within the same 8-epoch budget, and class weighting or a Tversky loss raised thin-vessel sensitivity (up to 0.69 from 0.63) at the cost of precision and Dice. Selected on validation Dice, the final model is the U-Net with a fully fine-tuned EfficientNet-B0 encoder, with the scratch U-Net as a nearly equal, much smaller alternative. Narrow vessels remain the main weakness of all models: they are under a third of the vessel pixels but over half of the missed ones.

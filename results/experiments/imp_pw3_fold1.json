@@ -1,0 +1,171 @@
+{
+ "name": "imp_pw3",
+ "fold": 1,
+ "val": [
+  "21",
+  "23",
+  "34"
+ ],
+ "test_ids": [
+  "22",
+  "24",
+  "27",
+  "35"
+ ],
+ "stages": [
+  {
+   "epochs": 8,
+   "lr": 0.002,
+   "unfreeze": "*"
+  }
+ ],
+ "history": [
+  {
+   "epoch": 1,
+   "stage": 1,
+   "trainable_params": 482449,
+   "total_params": 482449,
+   "train_loss_running": 1.4071712744235993,
+   "train_loss": 1.0489925146102905,
+   "train_dice_patch": 0.7282857756940574,
+   "val_loss": 1.103906512260437,
+   "val_dice_patch": 0.6555079673525555,
+   "val_dice_image": 0.582797590748527,
+   "time_s": 73.63306069374084,
+   "best": true
+  },
+  {
+   "epoch": 2,
+   "stage": 1,
+   "trainable_params": 482449,
+   "total_params": 482449,
+   "train_loss_running": 0.9253574419021606,
+   "train_loss": 0.6638723373413086,
+   "train_dice_patch": 0.788989773336313,
+   "val_loss": 0.7444886207580567,
+   "val_dice_patch": 0.726406392867647,
+   "val_dice_image": 0.663661368485517,
+   "time_s": 144.26372981071472,
+   "best": true
+  },
+  {
+   "epoch": 3,
+   "stage": 1,
+   "trainable_params": 482449,
+   "total_params": 482449,
+   "train_loss_running": 0.6642841553688049,
+   "train_loss": 0.5024722635746002,
+   "train_dice_patch": 0.8086938879026122,
+   "val_loss": 0.6149061322212219,
+   "val_dice_patch": 0.7462837236819786,
+   "val_dice_image": 0.6992197536242054,
+   "time_s": 210.63514018058777,
+   "best": true
+  },
+  {
+   "epoch": 4,
+   "stage": 1,
+   "trainable_params": 482449,
+   "total_params": 482449,
+   "train_loss_running": 0.5840477377176285,
+   "train_loss": 0.49287340641021726,
+   "train_dice_patch": 0.8045383281643019,
+   "val_loss": 0.6278676390647888,
+   "val_dice_patch": 0.739001425016274,
+   "val_dice_image": 0.6811718477806235,
+   "time_s": 275.74787521362305
+  },
+  {
+   "epoch": 5,
+   "stage": 1,
+   "trainable_params": 482449,
+   "total_params": 482449,
+   "train_loss_running": 0.5612554931640625,
+   "train_loss": 0.5097884595394134,
+   "train_dice_patch": 0.7999601080534744,
+   "val_loss": 0.6219444990158081,
+   "val_dice_patch": 0.7395164345954097,
+   "val_dice_image": 0.6800032142275239,
+   "time_s": 348.56399488449097
+  },
+  {
+   "epoch": 6,
+   "stage": 1,
+   "trainable_params": 482449,
+   "total_params": 482449,
+   "train_loss_running": 0.5488696622848511,
+   "train_loss": 0.42889506220817564,
+   "train_dice_patch": 0.8290440928875521,
+   "val_loss": 0.5542918562889099,
+   "val_dice_patch": 0.7676870150521294,
+   "val_dice_image": 0.7170721683711548,
+   "time_s": 412.94430661201477,
+   "best": true
+  },
+  {
+   "epoch": 7,
+   "stage": 1,
+   "trainable_params": 482449,
+   "total_params": 482449,
+   "train_loss_running": 0.5343570673465728,
+   "train_loss": 0.4350362241268158,
+   "train_dice_patch": 0.8272562441429329,
+   "val_loss": 0.5529782772064209,
+   "val_dice_patch": 0.7702581398365547,
+   "val_dice_image": 0.7241144056857592,
+   "time_s": 486.0124204158783,
+   "best": true
+  },
+  {
+   "epoch": 8,
+   "stage": 1,
+   "trainable_params": 482449,
+   "total_params": 482449,
+   "train_loss_running": 0.5318176081776619,
+   "train_loss": 0.42918787598609925,
+   "train_dice_patch": 0.8292740798923259,
+   "val_loss": 0.5492736101150513,
+   "val_dice_patch": 0.7712783413278813,
+   "val_dice_image": 0.7229997030507912,
+   "time_s": 551.72048163414
+  }
+ ],
+ "best_epoch": 7,
+ "best_stage": 1,
+ "best_val_dice": 0.7241144056857592,
+ "stage_best_val": {
+  "1": 0.7241144056857592
+ },
+ "test": [
+  {
+   "dice": 0.8112573733866949,
+   "sens": 0.8468791946308725,
+   "prec": 0.7785112749483296,
+   "spec": 0.963716483227717,
+   "acc": 0.9484245847351177
+  },
+  {
+   "dice": 0.8419929669287605,
+   "sens": 0.8364516551092503,
+   "prec": 0.847608188375053,
+   "spec": 0.9696745835334096,
+   "acc": 0.9473182684454124
+  },
+  {
+   "dice": 0.8149943868668955,
+   "sens": 0.8615458704550927,
+   "prec": 0.7732156087922943,
+   "spec": 0.9630399235239365,
+   "acc": 0.9500891030874439
+  },
+  {
+   "dice": 0.8262394873848619,
+   "sens": 0.901335104152104,
+   "prec": 0.7626948215183509,
+   "spec": 0.9596852799019263,
+   "acc": 0.9523514579654375
+  }
+ ],
+ "thin_detected": 26883,
+ "thin_total": 38410
+}

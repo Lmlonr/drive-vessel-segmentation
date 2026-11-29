@@ -1,0 +1,8 @@
+[tl_efficientnet_b0] fold 0 ep 1 stage 1 trainable 487249/4082637 val_dice 0.7259 (74s)
+[tl_efficientnet_b0] fold 0 ep 2 stage 1 trainable 487249/4082637 val_dice 0.7549 (155s)
+[tl_efficientnet_b0] fold 0 ep 3 stage 1 trainable 487249/4082637 val_dice 0.7628 (227s)
+[tl_efficientnet_b0] fold 0 ep 4 stage 1 trainable 487249/4082637 val_dice 0.7611 (303s)
+[tl_efficientnet_b0] fold 0 ep 5 stage 2 trainable 1319967/4082637 val_dice 0.7689 (409s)
+[tl_efficientnet_b0] fold 0 ep 6 stage 2 trainable 1319967/4082637 val_dice 0.7724 (513s)
+[tl_efficientnet_b0] fold 0 ep 7 stage 2 trainable 1319967/4082637 val_dice 0.7716 (616s)
+[tl_efficientnet_b0] fold 0 ep 8 stage 2 trainable 1319967/4082637 val_dice 0.7689 (718s)

@@ -1,0 +1,8 @@
+[imp_tversky] fold 1 ep 1 stage 1 trainable 482449/482449 val_dice 0.6069 (79s)
+[imp_tversky] fold 1 ep 2 stage 1 trainable 482449/482449 val_dice 0.6600 (155s)
+[imp_tversky] fold 1 ep 3 stage 1 trainable 482449/482449 val_dice 0.7058 (229s)
+[imp_tversky] fold 1 ep 4 stage 1 trainable 482449/482449 val_dice 0.6948 (303s)
+[imp_tversky] fold 1 ep 5 stage 1 trainable 482449/482449 val_dice 0.7002 (370s)
+[imp_tversky] fold 1 ep 6 stage 1 trainable 482449/482449 val_dice 0.7185 (436s)
+[imp_tversky] fold 1 ep 7 stage 1 trainable 482449/482449 val_dice 0.7282 (507s)
+[imp_tversky] fold 1 ep 8 stage 1 trainable 482449/482449 val_dice 0.7252 (575s)

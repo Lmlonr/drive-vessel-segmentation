@@ -1,0 +1,8 @@
+[tl_resnet18] fold 4 ep 1 stage 1 trainable 791377/3574161 val_dice 0.7766 (91s)
+[tl_resnet18] fold 4 ep 2 stage 1 trainable 791377/3574161 val_dice 0.7984 (182s)
+[tl_resnet18] fold 4 ep 3 stage 1 trainable 791377/3574161 val_dice 0.8046 (272s)
+[tl_resnet18] fold 4 ep 4 stage 1 trainable 791377/3574161 val_dice 0.8073 (360s)
+[tl_resnet18] fold 4 ep 5 stage 2 trainable 3416657/3574161 val_dice 0.8072 (463s)
+[tl_resnet18] fold 4 ep 6 stage 2 trainable 3416657/3574161 val_dice 0.8068 (558s)
+[tl_resnet18] fold 4 ep 7 stage 2 trainable 3416657/3574161 val_dice 0.8076 (658s)
+[tl_resnet18] fold 4 ep 8 stage 2 trainable 3416657/3574161 val_dice 0.8085 (756s)
