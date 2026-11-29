@@ -145,9 +145,41 @@ The checks show a clean dataset: no missing, corrupted or duplicated files, and 
 
 # 5. Methods
 
-**Preprocessing.** We use the green channel, where vessels have the best contrast. It is either left as it is (raw) or enhanced with CLAHE (clip limit 2.0, 8 × 8 tiles), and then normalised to zero mean and unit variance inside the FOV.
+## 5.1 Preprocessing and its verification
 
-**Patches.** Training uses random 48 × 48 patches centred inside the FOV. Half of the patch centres are placed on vessel pixels to reduce the class imbalance. Random flips and 90° rotations are used for augmentation, and new patches are drawn every epoch (8 epochs of 6,400 patches).
+**Pipeline.** Every image goes through the same three steps (`preprocess()` in `src/vrs.py`):
+
+1. **Channel selection:** only the green channel of the RGB image is kept, because vessels have the highest contrast there. The network therefore has one input channel.
+2. **Contrast enhancement (CLAHE variant only):** CLAHE with clip limit 2.0 and 8 × 8 tiles. In the raw variant this step is skipped, so CLAHE is the only difference between the two variants.
+3. **Normalisation:** z-score inside the FOV, i.e. the pixels inside the FOV are shifted to mean 0 and scaled to standard deviation 1; pixels outside the FOV are set to 0.
+
+**Statistics from training data only.** The normalisation uses the mean and standard deviation of *each image on its own*. No statistic is computed over the dataset, so no information from validation or test images can enter the preprocessing of the training images. CLAHE is also a per-image operation. If dataset-level statistics were used (e.g. one global mean and standard deviation), they would have to be computed from the training images of each fold only.
+
+**Image size and masks.** The images are used at their native size of 584 × 565 px; nothing is resized. The vessel and FOV masks are therefore never interpolated (if resizing were needed, the masks would have to use nearest-neighbour interpolation to stay binary). The masks are only binarised (value > 0 → 1). At test time the image is padded by reflection so that the 48 × 48 sliding window fits, and the prediction is cropped back to 584 × 565.
+
+**No pretrained models.** Both networks are trained from scratch with random initialisation. There is therefore no required input size, channel order (RGB/BGR) or ImageNet normalisation to follow; the input is a single normalised green channel.
+
+**Patches and augmentation.** Training uses random 48 × 48 patches centred inside the FOV, cut from the training images of the fold only (Section 4). Half of the patch centres are placed on vessel pixels to reduce the class imbalance. Each patch is augmented with a random 90° rotation (0°, 90°, 180° or 270°) and a random horizontal flip. The same transform is applied to the image patch and its mask patch in the same code line, so they stay aligned. New patches are drawn every epoch (8 epochs of 6,400 patches). **Augmentation is applied only to training patches**: validation and test images are predicted without any augmentation.
+
+**Verification.** We checked the pipeline with `src/check_preprocessing.py` (output in `results/preprocessing_checks.txt`):
+
+| Check | Result |
+|---|---|
+| FOV mean after normalisation (raw and CLAHE, all 20 images) | \|mean\| < 10⁻⁶ |
+| FOV standard deviation after normalisation | 1.0000 for every image |
+| Pixels outside the FOV | exactly 0 |
+| Image size after preprocessing | 584 × 565 for 20/20 images (no resizing) |
+| Image and mask transformed together: sampler run with the mask as the "image", so after augmentation image and label must be identical | 5000/5000 patches identical |
+| Real augmented patches: vessel pixels darker than the pixels around them | 1965/1971 patches that contain vessels |
+| Vessel share in training patches | 16.0% (12.5% in the FOV), effect of vessel-centred sampling |
+
+*Table 7. Preprocessing checks.*
+
+Figure 3 shows the processed images. CLAHE clearly increases the local contrast of small vessels (zoom), and after normalisation both variants have the same intensity range. In the augmented patches (bottom row), the mask outline lies exactly on the dark vessels after rotation and flipping.
+
+![Preprocessing of image 21. Top: RGB input, raw green channel, green + CLAHE, and both after z-score normalisation inside the FOV. Middle: zoom on a region with small vessels and its mask, and the distribution of normalised intensities inside the FOV. Bottom: augmented 48 × 48 training patches (CLAHE input) with the manual mask outline in green](../figures/fig0c_preprocessing.png)
+
+## 5.2 Models and training
 
 **Models.** Both networks have three down-sampling steps, channel widths 16–32–64–128 and batch normalisation. The U-Net uses two 3 × 3 convolutions per block (482k parameters). In the residual U-Net each block has a shortcut connection around the two convolutions (505k parameters).
 

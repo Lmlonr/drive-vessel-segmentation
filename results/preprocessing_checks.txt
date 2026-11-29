@@ -1,0 +1,5 @@
+[raw] FOV mean: max |mean| = 4.07e-07; FOV std: 1.0000-1.0000; max |background| = 0.0; size unchanged (584x565): 20/20
+[clahe] FOV mean: max |mean| = 3.22e-07; FOV std: 1.0000-1.0000; max |background| = 0.0; size unchanged (584x565): 20/20
+augmentation consistency: 5000/5000 patches have identical image and mask after flip/rotation
+alignment in augmented patches: vessels darker than surrounding pixels in 1965/1971 patches with vessels
+vessel share in sampled patches: 16.0% (vs 12.5% in the FOV; vessel-centred sampling)
