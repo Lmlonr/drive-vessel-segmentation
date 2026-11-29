@@ -1,0 +1,7 @@
+parameters: 482,449
+input batch: (64, 1, 48, 48) torch.float32; label batch: (64, 1, 48, 48) torch.float32; label values: [0.0, 1.0]
+output (logits): (64, 1, 48, 48); same spatial size as input: True
+initial loss: 1.5290 (BCE part 0.7513, ln 2 = 0.6931; soft Dice part 0.7777, close to 1 for an untrained model)
+loss with perfect logits: 0.0000; with inverted logits: 20.9996
+overfit one batch of 64 patches, 150 steps: loss 1.5290 -> 0.3879, Dice 0.9870
+full-image prediction: shape (584, 565) (image (584, 565)), dtype float32, range [0.014, 1.000]; binary mask = prob > 0.5 -> values [False, True]

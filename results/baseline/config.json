@@ -1,0 +1,15 @@
+{
+ "model": "unet",
+ "input": "raw",
+ "optimizer": "Adam (betas 0.9, 0.999, no weight decay)",
+ "lr_schedule": "one-cycle, max lr 2e-3",
+ "max_lr": 0.002,
+ "batch_size": 64,
+ "epochs": 8,
+ "patches_per_epoch": 6400,
+ "patch_size": 48,
+ "loss": "binary cross-entropy + soft Dice",
+ "seed": "torch/numpy seed = 0 + fold; fold split seed 0; validation split seed 1000 + fold",
+ "selection_metric": "mean full-image Dice on the 3 validation images (threshold 0.5)",
+ "stopping_rule": "fixed 8 epochs (one-cycle schedule); the checkpoint of the epoch with the highest validation Dice is kept"
+}

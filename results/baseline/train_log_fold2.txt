@@ -1,0 +1,8 @@
+fold 2 epoch=1 train_loss_running=1.2458 train_loss=1.0485 train_dice_patch=0.7585 val_loss=1.0238 val_dice_patch=0.7559 val_dice_image=0.7199 lr_end=0.0008 time_s=92.9955 best=True
+fold 2 epoch=2 train_loss_running=0.8768 train_loss=0.7269 train_dice_patch=0.7777 val_loss=0.7175 val_dice_patch=0.7735 val_dice_image=0.7371 lr_end=0.0019 time_s=183.8746 best=True
+fold 2 epoch=3 train_loss_running=0.5743 train_loss=0.5001 train_dice_patch=0.8214 val_loss=0.5276 val_dice_patch=0.8065 val_dice_image=0.7780 lr_end=0.0019 time_s=274.1088 best=True
+fold 2 epoch=4 train_loss_running=0.4615 train_loss=0.4541 train_dice_patch=0.8348 val_loss=0.4919 val_dice_patch=0.8152 val_dice_image=0.7913 lr_end=0.0016 time_s=363.9222 best=True
+fold 2 epoch=5 train_loss_running=0.4244 train_loss=0.4151 train_dice_patch=0.8396 val_loss=0.4645 val_dice_patch=0.8177 val_dice_image=0.7934 lr_end=0.0011 time_s=457.4238 best=True
+fold 2 epoch=6 train_loss_running=0.4077 train_loss=0.4042 train_dice_patch=0.8436 val_loss=0.4571 val_dice_patch=0.8203 val_dice_image=0.7923 lr_end=0.0006 time_s=552.5623
+fold 2 epoch=7 train_loss_running=0.3967 train_loss=0.3965 train_dice_patch=0.8462 val_loss=0.4486 val_dice_patch=0.8242 val_dice_image=0.7977 lr_end=0.0002 time_s=644.5019 best=True
+fold 2 epoch=8 train_loss_running=0.3965 train_loss=0.3959 train_dice_patch=0.8456 val_loss=0.4507 val_dice_patch=0.8229 val_dice_image=0.7970 lr_end=0.0000 time_s=740.8091

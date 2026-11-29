@@ -11,6 +11,7 @@ U-Net vs. residual U-Net, with and without CLAHE contrast enhancement, evaluated
 | `src/vrs.py` | Preprocessing, patch sampling, U-Net / residual U-Net, training and cross-validation |
 | `src/explore_data.py` | Dataset exploration and quality checks (counts, class balance, duplicates, image–mask match) |
 | `src/check_preprocessing.py` | Preprocessing checks (normalisation, image–mask consistency under augmentation) and figure |
+| `src/baseline.py` | Baseline U-Net: sanity trial, training with train/val curves, best checkpoint by validation Dice |
 | `src/validate.py` | Nested validation: 13 train / 3 validation images inside each fold, epoch and threshold selection |
 | `src/analyze.py` | Metrics tables, vessel-width analysis, statistical tests, figures |
 | `results/` | Fold assignment, per-image metrics, summary tables, training log |
@@ -43,6 +44,9 @@ Image-level 5-fold cross-validation on the 20 labelled training images (`results
 ```bash
 python3 src/explore_data.py                        # dataset statistics and checks
 python3 src/check_preprocessing.py                 # preprocessing checks and figure
+python3 src/baseline.py sanity                     # small trial: shapes, labels, loss, output format
+for k in 0 1 2 3 4; do python3 src/baseline.py train --fold $k; done
+python3 src/baseline.py summary                    # curves figure, results/baseline/baseline_summary.csv
 python3 src/vrs.py run --epochs 8 --patches 6400   # 4 configurations x 5 folds, writes to results/
 python3 src/analyze.py                             # tables and figures, writes to results/ and figures/
 for c in unet_raw unet_clahe resunet_raw resunet_clahe; do python3 src/validate.py --cfg $c; done

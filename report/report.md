@@ -189,6 +189,58 @@ Figure 3 shows the processed images. CLAHE clearly increases the local contrast 
 
 **Vessel width.** To study thin vessels, we skeletonised each ground-truth mask and measured the local width as 2 × distance transform − 1 along the skeleton. Each vessel pixel gets the width of its nearest skeleton point. Vessels are grouped as thin (1–2 px), medium (3–4 px) and thick (5 px or more).
 
+## 5.3 Baseline CNN
+
+**Choice of baseline.** The baseline is the plain **U-Net** (convolutional encoder-decoder with skip connections, Section 5.2) on the **raw** green channel, trained from scratch with random initialisation. It is the simplest model in the study; the residual U-Net and CLAHE input are compared against it.
+
+**Sanity trial.** Before the full training we ran a small trial (`python3 src/baseline.py sanity`, output in `results/baseline/sanity_check.txt`):
+
+| Check | Result |
+|---|---|
+| Input batch | 64 × 1 × 48 × 48, float32 (one normalised green channel) |
+| Labels | 64 × 1 × 48 × 48, values {0, 1} only |
+| Output | 64 × 1 × 48 × 48 logits, same size as the label |
+| Loss of the untrained model | 1.53 = BCE 0.75 (close to ln 2 = 0.69) + soft Dice 0.78 |
+| Loss for a perfect / inverted prediction | 0.00 / 21.0 |
+| Overfitting one batch of 64 patches (150 steps) | loss 1.53 → 0.39, Dice 0.987, so the model and loss can learn |
+| Full-image prediction | 584 × 565 probability map in [0, 1]; mask = probability > 0.5 |
+
+*Table 8. Sanity trial of the baseline.*
+
+**Training with validation monitoring.** The baseline was then trained in each of the 5 folds on the 13 training images, with the 3 validation images of Section 4 (`python3 src/baseline.py train --fold k`). After every epoch we record the loss and Dice on a fixed set of 1,280 training patches and 1,280 validation patches, and the full-image Dice on the validation images. The **predefined selection metric** is the mean full-image Dice on the validation images at threshold 0.5; after every epoch the model is saved if this metric improved, so the stored checkpoint is the best epoch (`results/baseline/checkpoints/unet_raw_fold<k>_best.pt`). The test images are evaluated only once, with this best checkpoint.
+
+| Setting | Value |
+|---|---|
+| Model | U-Net, 3 down-sampling steps, channels 16-32-64-128, BatchNorm, 482,449 parameters |
+| Input | 48 × 48 patches of the raw green channel, z-score in the FOV |
+| Optimizer | Adam (β = 0.9, 0.999), no weight decay |
+| Learning rate | one-cycle schedule, maximum 2 × 10⁻³ |
+| Batch size | 64 |
+| Epochs | 8 epochs × 6,400 new random patches (100 steps per epoch) |
+| Loss | binary cross-entropy + soft Dice |
+| Random seeds | fold split: 0; validation split: 1000 + fold; model and patch sampling: 0 + fold |
+| Selection metric | mean full-image validation Dice (threshold 0.5) |
+| Stopping rule | fixed budget of 8 epochs (the one-cycle schedule ends there); the checkpoint with the best validation Dice is kept (early stopping by checkpoint selection) |
+
+*Table 9. Baseline hyperparameters (also stored in `results/baseline/config.json` and in every checkpoint).*
+
+![Training and validation curves of the baseline U-Net. Thin lines: individual folds; thick lines: mean of 5 folds. Dots: epoch of the saved best checkpoint (highest full-image validation Dice)](../figures/fig0d_baseline_curves.png)
+
+**Curves.** Training and validation loss fall together in the first three epochs and flatten after epoch 5 as the learning rate decays. The gap between training and validation stays small (final loss 0.42 vs 0.46 on average), so the small network does not overfit within this budget. The validation Dice stops improving after epoch 6; the best checkpoint was at epoch 6–8 (mean 7.2). One fold (fold 2, validation images 21, 23, 34) has a clearly higher validation loss, which reflects harder validation images rather than overfitting, since its training loss is as low as in the other folds.
+
+| Fold | Best epoch | Validation Dice (best) | Test Dice | Test sensitivity | Test precision |
+|---|---|---|---|---|---|
+| 1 | 6 | 0.7836 | 0.8079 | 0.8522 | 0.7691 |
+| 2 | 7 | 0.7272 | 0.8246 | 0.8019 | 0.8502 |
+| 3 | 7 | 0.7977 | 0.7384 | 0.7382 | 0.7652 |
+| 4 | 8 | 0.8136 | 0.8049 | 0.7558 | 0.8659 |
+| 5 | 8 | 0.8101 | 0.7720 | 0.8307 | 0.7331 |
+| **Mean ± std** | 7.2 | 0.7864 ± 0.0314 | **0.7896 ± 0.0307** | 0.7958 ± 0.0432 | 0.7967 ± 0.0518 |
+
+*Table 10. Baseline results with the best validation checkpoint (`results/baseline/baseline_summary.csv`).*
+
+The baseline reference result is a test **Dice of 0.790 ± 0.031**, which agrees with the U-Net / raw result of the main experiment (0.789, Section 6.1).
+
 # 6. Results
 
 ## 6.1 Overall accuracy
