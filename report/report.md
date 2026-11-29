@@ -32,7 +32,7 @@ For this report we used claude antrophic to reduce writing errors. 30% of AI was
 * **Experiments:** 2 architectures (U-Net, residual U-Net) × 2 preprocessing variants (raw, CLAHE) = 4 configurations, all trained and tested on the same folds.
 * **Model size and training budget:** small networks (about 0.5M parameters) trained for 8 short epochs on a CPU.
 * **Evaluation:** Dice, sensitivity and precision inside the FOV, plus sensitivity per vessel width class (thin, medium, thick).
-* **Not included:** other datasets (e.g. STARE, CHASE_DB1), clinical diagnosis, and tuning of the decision threshold.
+* **Not included:** other datasets (e.g. STARE, CHASE_DB1), clinical diagnosis, and extensive hyperparameter tuning (only the number of epochs and the threshold are selected on a validation split).
 
 # 2. Group Organisation
 
@@ -92,7 +92,7 @@ Figure 1 shows three representative images: the images with the lowest, the medi
 
 ![Vessel pixels as a percentage of the FOV for each training image](../figures/fig0b_class_balance.png)
 
-The green channel shows the vessels with the highest contrast, which is why the models use it (Section 4). The images differ visibly in brightness and in the position of the optic disc, and the thinnest branches are only 1–2 px wide.
+The green channel shows the vessels with the highest contrast, which is why the models use it (Section 5). The images differ visibly in brightness and in the position of the optic disc, and the thinnest branches are only 1–2 px wide.
 
 ## 3.3 Data quality checks
 
@@ -115,9 +115,35 @@ The checks show a clean dataset: no missing, corrupted or duplicated files, and 
 
 *Provenance note:* the official portal requires registration, so the exploration in this section was run on a public copy of the DRIVE training folder from GitHub. All 60 files loaded with the expected names, sizes and binary values, and every mask matched its image.
 
-# 4. Methods
+# 4. Data Partitions
 
-**Cross-validation.** The 20 images were split once into 5 folds of 4 images. The split is done by image, before any patches are cut, so patches from a test image never appear in training. The same folds are used for all four configurations.
+**Official split.** DRIVE has an official split into 20 training and 20 test images. The test-set labels are not released with the challenge, so the official test set cannot be used to measure our results. We therefore build our own partitions from the 20 labeled training images.
+
+**Grouping and split level.** DRIVE gives no patient identifiers; the 40 images were selected from a screening population of about 400 diabetic subjects, so we treat each image as one independent group. The image, its vessel mask and its FOV mask always stay together in the same partition. We split **by whole image**, and we split **before any patch is extracted**. Patches are cut only from the images of the training partition, so no patch, pixel or neighbourhood of a validation or test image is ever seen during training. The code checks with an assertion that the training, validation and test image sets are disjoint.
+
+**Outer split: 5-fold cross-validation (test).** The 20 images were shuffled once (random seed 0) and divided into 5 folds of 4 images. In each round one fold is the test set and the other 16 images are used for development. Every image is a test image exactly once, and the same folds are used for all four configurations (`results/folds.json`).
+
+**Inner split: validation.** Inside each round, 3 of the 16 development images are held out as a validation set (random seed 1000 + fold), and the model is trained on the other 13. The validation images are used only to select settings: the number of training epochs (4 to 8) and the decision threshold (0.30 to 0.70, step 0.05), chosen by the highest mean validation Dice. The test images are used only once, at the end, with the selected settings.
+
+| Fold | Test images (4) | Validation images (3) | Training images |
+|---|---|---|---|
+| 1 | 26, 32, 38, 39 | 23, 27, 36 | other 13 |
+| 2 | 22, 24, 27, 35 | 21, 23, 34 | other 13 |
+| 3 | 21, 30, 34, 40 | 25, 28, 39 | other 13 |
+| 4 | 25, 28, 29, 36 | 32, 37, 39 | other 13 |
+| 5 | 23, 31, 33, 37 | 30, 32, 36 | other 13 |
+
+*Table 5. Data partitions (image ids). Fold numbers in the table start at 1; in the code and logs they start at 0.*
+
+**Roles of the partitions.**
+
+* **Training set:** learns the network weights (patches are drawn from these images only).
+* **Validation set:** selects the number of epochs and the threshold.
+* **Test set:** final evaluation only. No setting was chosen by looking at test results.
+
+**Main experiment and validation experiment.** The main comparison in Section 6 was run before the validation split was added. In that run the model was trained on all 16 development images and every setting (8 epochs, threshold 0.5, learning rate, patch size, loss) was **fixed in advance** and was never changed after looking at test results. To check that these fixed settings are fair, and to follow the training / validation / test protocol fully, we repeated every configuration with the inner validation split described above. The result is in Section 6.4.
+
+# 5. Methods
 
 **Preprocessing.** We use the green channel, where vessels have the best contrast. It is either left as it is (raw) or enhanced with CLAHE (clip limit 2.0, 8 × 8 tiles), and then normalised to zero mean and unit variance inside the FOV.
 
@@ -131,9 +157,9 @@ The checks show a clean dataset: no missing, corrupted or duplicated files, and 
 
 **Vessel width.** To study thin vessels, we skeletonised each ground-truth mask and measured the local width as 2 × distance transform − 1 along the skeleton. Each vessel pixel gets the width of its nearest skeleton point. Vessels are grouped as thin (1–2 px), medium (3–4 px) and thick (5 px or more).
 
-# 5. Results
+# 6. Results
 
-## 5.1 Overall accuracy
+## 6.1 Overall accuracy
 
 | Configuration | Dice | Sensitivity | Precision |
 |---|---|---|---|
@@ -150,7 +176,7 @@ The four configurations perform almost identically. The variation between folds 
 
 **Effect of CLAHE.** CLAHE increased Dice by 0.0028 for the U-Net and 0.0011 for the residual U-Net (p = 0.43 and 0.35, not significant). The pooled AUC increased a little more clearly (U-Net 0.9607 → 0.9665, residual U-Net 0.9632 → 0.9657). Normalising the image inside the FOV already removes much of the uneven illumination, which may be why CLAHE adds little.
 
-## 5.2 Thin vessels
+## 6.2 Thin vessels
 
 | Configuration | Thin (1–2 px) | Medium (3–4 px) | Thick (≥ 5 px) |
 |---|---|---|---|
@@ -165,7 +191,7 @@ CLAHE raises thin-vessel sensitivity by about 0.005 for both models. This is the
 
 ![Sensitivity by vessel width](../figures/fig2_width_sensitivity.png)
 
-## 5.3 Missed narrow vessels
+## 6.3 Missed narrow vessels
 
 ![Example results. White: correctly detected, red: missed vessel, blue: false positive](../figures/fig3_qualitative.png)
 
@@ -175,15 +201,30 @@ In the error maps, the missed vessels are mostly faint, low-contrast branches in
 
 Probable reasons for the missed thin vessels are their very low contrast, the loss of resolution caused by pooling in the encoder, the strong class imbalance, and the subjectivity of the faintest annotations. We did not test these explanations separately.
 
-# 6. Limitations
+## 6.4 Settings selected on the validation set
+
+To follow the training / validation / test protocol of Section 4, every configuration was trained again on 13 images per fold, with the number of epochs and the threshold chosen on the 3 validation images (20 additional training runs, `src/validate.py`). The test images were evaluated once with the selected settings. For comparison, the same models were also evaluated with the fixed settings (8 epochs, threshold 0.5).
+
+| Configuration | Selected epochs (mean, range) | Selected threshold (mean, range) | Test Dice, selected settings | Test Dice, fixed settings |
+|---|---|---|---|---|
+| U-Net / raw | 7.4 (6–8) | 0.47 (0.35–0.55) | 0.7893 ± 0.0311 | 0.7891 ± 0.0301 |
+| U-Net / CLAHE | 7.2 (6–8) | 0.49 (0.40–0.55) | 0.7894 ± 0.0272 | 0.7907 ± 0.0281 |
+| Res U-Net / raw | 7.8 (7–8) | 0.48 (0.35–0.60) | 0.7877 ± 0.0293 | 0.7882 ± 0.0290 |
+| Res U-Net / CLAHE | 8.0 (8–8) | 0.49 (0.40–0.60) | 0.7885 ± 0.0301 | 0.7888 ± 0.0293 |
+
+*Table 6. Nested validation: mean ± standard deviation over the 5 test folds. Per-fold choices are in `results/validation_selection.csv`.*
+
+The validation set mostly selected the last or nearly the last epoch and a threshold close to 0.5. With these selected settings the test Dice (0.788–0.789) is practically the same as with the fixed settings (0.788–0.791) and as in the main experiment (Table in 6.1, 0.788–0.791); the differences are below 0.002 Dice, much smaller than the variation between folds. This confirms that the fixed settings used in the main experiment were reasonable and that the reported test results are not inflated by choosing settings on the test images. The conclusions of Sections 6.1–6.3 do not change.
+
+# 7. Limitations
 
 * Only 20 images are available (4 per fold), so differences below about 0.01 Dice cannot be resolved.
-* We used one random split and one random seed.
+* We used one random outer split, one random inner validation split and one random seed per fold.
 * The networks are small (about 0.5M parameters) and were trained for a short time, so the comparison between models applies to this training budget.
-* The threshold was fixed at 0.5 and not tuned.
+* The main experiment used a fixed threshold of 0.5 and 8 epochs. Selecting them on a validation split (Section 6.4) gave the same results, but other hyperparameters (learning rate, patch size, network width) were not tuned.
 * Only one annotator is available, and the thinnest vessels are the most subjective.
 * A pixel-wise sensitivity is strict for 1–2 px vessels; a tolerance-based metric would be fairer.
 
-# 7. Conclusion
+# 8. Conclusion
 
 With image-level cross-validation on DRIVE, the patch-based U-Net reaches a Dice of about 0.79. The residual U-Net and CLAHE preprocessing did not change this in a meaningful way; CLAHE gave only a small gain in AUC and in thin-vessel sensitivity. Narrow vessels remain the main weakness of all models: they are under a third of the vessel pixels but over half of the missed ones.
