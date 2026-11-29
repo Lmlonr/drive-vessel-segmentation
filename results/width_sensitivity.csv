@@ -1,0 +1,13 @@
+cfg,width,sens,n_pix
+U-Net / raw,thin (1-2 px),0.6317471632407419,171146
+U-Net / raw,medium (3-4 px),0.8480595410469045,182328
+U-Net / raw,thick (>=5 px),0.8654632515362992,215941
+U-Net / CLAHE,thin (1-2 px),0.6362929896112092,171146
+U-Net / CLAHE,medium (3-4 px),0.8501656355578957,182328
+U-Net / CLAHE,thick (>=5 px),0.8656716417910447,215941
+Res U-Net / raw,thin (1-2 px),0.6301228191135054,171146
+Res U-Net / raw,medium (3-4 px),0.8496775042780045,182328
+Res U-Net / raw,thick (>=5 px),0.8659031865185398,215941
+Res U-Net / CLAHE,thin (1-2 px),0.6346744884484592,171146
+Res U-Net / CLAHE,medium (3-4 px),0.8514490369005309,182328
+Res U-Net / CLAHE,thick (>=5 px),0.8661439930351346,215941

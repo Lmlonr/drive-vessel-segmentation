@@ -1,0 +1,41 @@
+# Retinal Blood Vessel Segmentation on DRIVE
+
+U-Net vs. residual U-Net, with and without CLAHE contrast enhancement, evaluated with image-level 5-fold cross-validation on the 20 labelled DRIVE training images.
+
+**Team:** Mariami Tchikadze (lead), Berke Aytar, Ege Arda Midilli. See `report/` for the full report, including task allocation and individual contributions.
+
+## Repository layout
+
+| Folder | Contents |
+|---|---|
+| `src/vrs.py` | Preprocessing, patch sampling, U-Net / residual U-Net, training and cross-validation |
+| `src/analyze.py` | Metrics tables, vessel-width analysis, statistical tests, figures |
+| `results/` | Fold assignment, per-image metrics, summary tables, training log |
+| `figures/` | Figures used in the report |
+| `report/` | Report (Markdown and PDF) |
+| `data/` | Not included; see below |
+
+## Data
+
+The DRIVE images are **not** included in this repository. Download the dataset from the official DRIVE challenge page (https://drive.grand-challenge.org/) and place the training set so that the folder looks like this:
+
+```
+data/training/images/21_training.tif ... 40_training.tif
+data/training/1st_manual/21_manual1.gif ... 40_manual1.gif
+data/training/mask/21_training_mask.gif ... 40_training_mask.gif
+```
+
+## Setup
+
+```bash
+pip install numpy opencv-python torch pillow pandas matplotlib scipy scikit-image scikit-learn
+```
+
+## Running
+
+```bash
+python3 src/vrs.py run --epochs 8 --patches 6400   # 4 configurations x 5 folds, writes to results/
+python3 src/analyze.py                             # tables and figures, writes to results/ and figures/
+```
+
+The settings above are the ones used in the report (8 epochs, 6,400 patches per epoch, seed 0 for the fold split).

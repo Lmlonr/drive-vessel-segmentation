@@ -1,0 +1,141 @@
+---
+title: "Retinal Blood Vessel Segmentation on DRIVE: U-Net vs. Residual U-Net, With and Without Contrast Enhancement"
+---
+
+**Project Members:**\
+Marıamı Tchıkadze 230201330\
+Berke Aytar 230201078\
+Ege Arda midilli 230201071
+
+For this report we used claude antrophic to reduce writing errors. 30% of AI was used.
+
+# 1. Project Objective
+
+**Problem.** The retinal blood vessels are the only part of the circulatory system that can be photographed directly and non-invasively. Changes in their width, branching and shape are used in screening for diseases such as diabetic retinopathy, hypertension and glaucoma. Tracing the vessels by hand is slow and subjective, especially for the thinnest branches. The aim of this project is to segment the blood vessels in retinal fundus photographs automatically with fully convolutional networks, and to find out which vessels the models miss.
+
+**Model input.** One colour fundus photograph from DRIVE (584 × 565 px). The network uses only the green channel, where vessels have the best contrast, either as it is (raw) or enhanced with CLAHE, normalised to zero mean and unit variance inside the field of view (FOV). During training the network sees 48 × 48 patches of this image; at test time the whole image is processed with overlapping 48 × 48 patches.
+
+**Expected output.** A vessel probability map with the same size as the input image (one value between 0 and 1 per pixel). It is thresholded at 0.5 to give a binary vessel mask: 1 = vessel, 0 = background. The mask is compared with the manual annotation inside the FOV only.
+
+**Task type.** Binary, pixel-wise semantic segmentation. Every pixel is assigned to one of two classes, *vessel* or *background*. The classes are strongly imbalanced: vessels are only about 7–9% of the pixels in each image.
+
+**Questions studied.**
+
+1. Does a residual U-Net segment vessels better than a plain U-Net?
+2. Does contrast enhancement (CLAHE) of the input improve the segmentation?
+3. Which vessels are missed, and in particular, how well are thin (1–2 px) vessels detected?
+
+**Scope.** To keep the project manageable, it is limited as follows:
+
+* **Dataset subset:** only the 20 DRIVE *training* images, because they are the only ones with vessel annotations (first observer). The 20 test images are not used. Performance is estimated with 5-fold cross-validation split by image.
+* **Classes:** two classes only (vessel vs. background). Artery/vein classification, the optic disc and lesions are not segmented.
+* **Experiments:** 2 architectures (U-Net, residual U-Net) × 2 preprocessing variants (raw, CLAHE) = 4 configurations, all trained and tested on the same folds.
+* **Model size and training budget:** small networks (about 0.5M parameters) trained for 8 short epochs on a CPU.
+* **Evaluation:** Dice, sensitivity and precision inside the FOV, plus sensitivity per vessel width class (thin, medium, thick).
+* **Not included:** other datasets (e.g. STARE, CHASE_DB1), clinical diagnosis, and tuning of the decision threshold.
+
+# 2. Group Organisation
+
+The project was carried out by a group of three students. Mariami Tchikadze led the project and coordinated all activities; Berke Aytar and Ege Arda Midilli were supporting members in every activity. Table 1 shows the task allocation.
+
+| Activity | Lead | Supporting members |
+|---|---|---|
+| Dataset preparation (download, checking images and masks, image-level fold split) | Mariami Tchikadze | Berke Aytar, Ege Arda Midilli |
+| Model implementation (U-Net, residual U-Net, preprocessing, patch sampling) | Mariami Tchikadze | Berke Aytar, Ege Arda Midilli |
+| Experiments (training the 4 configurations with 5-fold cross-validation) | Mariami Tchikadze | Berke Aytar, Ege Arda Midilli |
+| Evaluation (metrics, statistical tests, vessel-width analysis, figures) | Mariami Tchikadze | Berke Aytar, Ege Arda Midilli |
+| Reporting | Mariami Tchikadze | Berke Aytar, Ege Arda Midilli |
+| Presentation | Mariami Tchikadze | Berke Aytar, Ege Arda Midilli |
+
+*Table 1. Task allocation.*
+
+**Shared work.** Every member contributed to the code and ran experiments, and every member understands the complete pipeline, from data preparation to the analysis of the results. Code reviews and result discussions were done together, so that each member can explain any part of the project.
+
+**Shared repository.** All code (`vrs.py` for training and cross-validation, `analyze.py` for tables and figures), the fold assignment (`folds.json`), training logs, result tables and figures are kept in a shared Git repository: <https://github.com/Lmlonr/drive-vessel-segmentation>. The commit history records who changed what.
+
+**Individual contributions.**
+
+| Member | Contributions |
+|---|---|
+| Mariami Tchikadze (lead) | Project planning and coordination; data pipeline and fold split; U-Net and residual U-Net implementation; training runs; final integration of the report. |
+| Berke Aytar | Preprocessing (green channel, CLAHE, normalisation) and patch sampling code; part of the training runs; evaluation metrics and statistical tests; writing of the Methods and Results sections. |
+| Ege Arda Midilli | Inference with overlapping patches; part of the training runs; vessel-width analysis and figures; writing of the Limitations and Conclusion sections; preparation of the presentation. |
+
+*Table 2. Individual contributions.*
+
+# 3. Data
+
+We used the DRIVE dataset (downloaded from the official challenge page). It has 40 colour fundus images (584 × 565 px) with a field-of-view (FOV) mask for each image. Only the 20 training images have vessel annotations (one observer); the 20 test images have none. For this reason all experiments use the 20 labeled training images with cross-validation. Vessels cover about 7–9% of the pixels in each image.
+
+# 4. Methods
+
+**Cross-validation.** The 20 images were split once into 5 folds of 4 images. The split is done by image, before any patches are cut, so patches from a test image never appear in training. The same folds are used for all four configurations.
+
+**Preprocessing.** We use the green channel, where vessels have the best contrast. It is either left as it is (raw) or enhanced with CLAHE (clip limit 2.0, 8 × 8 tiles), and then normalised to zero mean and unit variance inside the FOV.
+
+**Patches.** Training uses random 48 × 48 patches centred inside the FOV. Half of the patch centres are placed on vessel pixels to reduce the class imbalance. Random flips and 90° rotations are used for augmentation, and new patches are drawn every epoch (8 epochs of 6,400 patches).
+
+**Models.** Both networks have three down-sampling steps, channel widths 16–32–64–128 and batch normalisation. The U-Net uses two 3 × 3 convolutions per block (482k parameters). In the residual U-Net each block has a shortcut connection around the two convolutions (505k parameters).
+
+**Training and prediction.** Adam optimiser with a one-cycle learning rate (maximum 2e-3), batch size 64, loss = binary cross-entropy + soft Dice. A test image is predicted with overlapping 48 × 48 patches (stride 16), the overlapping probabilities are averaged, and the result is thresholded at 0.5.
+
+**Evaluation.** Dice, sensitivity and precision are computed for each test image inside the FOV only, and averaged. Differences between configurations are tested with paired Wilcoxon signed-rank tests on the 20 per-image Dice scores.
+
+**Vessel width.** To study thin vessels, we skeletonised each ground-truth mask and measured the local width as 2 × distance transform − 1 along the skeleton. Each vessel pixel gets the width of its nearest skeleton point. Vessels are grouped as thin (1–2 px), medium (3–4 px) and thick (5 px or more).
+
+# 5. Results
+
+## 5.1 Overall accuracy
+
+| Configuration | Dice | Sensitivity | Precision |
+|---|---|---|---|
+| U-Net / raw | 0.7885 ± 0.0325 | 0.7958 ± 0.0497 | 0.7952 ± 0.0602 |
+| U-Net / CLAHE | 0.7913 ± 0.0304 | 0.7978 ± 0.0437 | 0.7968 ± 0.0553 |
+| Res U-Net / raw | 0.7878 ± 0.0314 | 0.7960 ± 0.0483 | 0.7951 ± 0.0606 |
+| Res U-Net / CLAHE | 0.7890 ± 0.0318 | 0.7980 ± 0.0449 | 0.7934 ± 0.0604 |
+
+*Mean ± standard deviation over the 5 folds, inside the FOV.*
+
+The four configurations perform almost identically. The variation between folds (about 0.03 Dice) is much larger than the differences between configurations, so none of them can be called clearly better. Fold 2 (images 21, 30, 34, 40) was the hardest for all models, with a Dice of about 0.74–0.75.
+
+**Residual vs. plain U-Net.** The residual U-Net was not better. Its per-image Dice was lower by 0.0006 (raw) and 0.0023 (CLAHE). The second difference has p = 0.040 but is not significant after correcting for the four comparisons made (p < 0.0125 needed). The networks are shallow, so residual connections probably have little to add here.
+
+**Effect of CLAHE.** CLAHE increased Dice by 0.0028 for the U-Net and 0.0011 for the residual U-Net (p = 0.43 and 0.35, not significant). The pooled AUC increased a little more clearly (U-Net 0.9607 → 0.9665, residual U-Net 0.9632 → 0.9657). Normalising the image inside the FOV already removes much of the uneven illumination, which may be why CLAHE adds little.
+
+## 5.2 Thin vessels
+
+| Configuration | Thin (1–2 px) | Medium (3–4 px) | Thick (≥ 5 px) |
+|---|---|---|---|
+| U-Net / raw | 0.6317 | 0.8481 | 0.8655 |
+| U-Net / CLAHE | 0.6363 | 0.8502 | 0.8657 |
+| Res U-Net / raw | 0.6301 | 0.8497 | 0.8659 |
+| Res U-Net / CLAHE | 0.6347 | 0.8514 | 0.8661 |
+
+*Sensitivity by vessel width, pooled over all test images.*
+
+CLAHE raises thin-vessel sensitivity by about 0.005 for both models. This is the largest gain of any width class, but it is small. Thin vessels are 30% of all vessel pixels but 52–53% of the missed vessel pixels in every configuration.
+
+![Sensitivity by vessel width](../figures/fig2_width_sensitivity.png)
+
+## 5.3 Missed narrow vessels
+
+![Example results. White: correctly detected, red: missed vessel, blue: false positive](../figures/fig3_qualitative.png)
+
+![Zoom on a region with thin vessels, for all four models](../figures/fig4_zoom_thin_vessels.png)
+
+In the error maps, the missed vessels are mostly faint, low-contrast branches in the periphery. In the zoomed example, all four models miss the same thin branches. Some thin vessels are found only partly or are shifted by one pixel; because many vessels are only 1–2 px wide, such a shift counts as both a miss and a false positive, so part of the low thin-vessel sensitivity comes from the annotation boundary and not only from missed detection. Thick vessels are often slightly over-segmented.
+
+Probable reasons for the missed thin vessels are their very low contrast, the loss of resolution caused by pooling in the encoder, the strong class imbalance, and the subjectivity of the faintest annotations. We did not test these explanations separately.
+
+# 6. Limitations
+
+* Only 20 images are available (4 per fold), so differences below about 0.01 Dice cannot be resolved.
+* We used one random split and one random seed.
+* The networks are small (about 0.5M parameters) and were trained for a short time, so the comparison between models applies to this training budget.
+* The threshold was fixed at 0.5 and not tuned.
+* Only one annotator is available, and the thinnest vessels are the most subjective.
+* A pixel-wise sensitivity is strict for 1–2 px vessels; a tolerance-based metric would be fairer.
+
+# 7. Conclusion
+
+With image-level cross-validation on DRIVE, the patch-based U-Net reaches a Dice of about 0.79. The residual U-Net and CLAHE preprocessing did not change this in a meaningful way; CLAHE gave only a small gain in AUC and in thin-vessel sensitivity. Narrow vessels remain the main weakness of all models: they are under a third of the vessel pixels but over half of the missed ones.
