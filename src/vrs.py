@@ -24,6 +24,8 @@ torch.set_num_threads(2)
 # ----------------------------------------------------------------- data
 def load_all():
     ims = sorted(glob.glob(f"{DATA}/images/*.tif"))
+    if not ims:
+        sys.exit(f"No DRIVE training images found in {DATA}/images. Download DRIVE and place it as described in README.md (Section 2).")
     ids = [os.path.basename(p).split("_")[0] for p in ims]
     rgb, gt, fov = [], [], []
     for i in ids:

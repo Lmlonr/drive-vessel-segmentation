@@ -19,6 +19,8 @@ DATA, RES, FIG = f"{ROOT}/data/training", f"{ROOT}/results", f"{ROOT}/figures"
 os.makedirs(RES, exist_ok=True); os.makedirs(FIG, exist_ok=True)
 
 ims = sorted(glob.glob(f"{DATA}/images/*_training.tif"))
+if not ims:
+    raise SystemExit(f"No DRIVE training images found in {DATA}/images. See README.md, Section 2.")
 ids = [os.path.basename(p).split("_")[0] for p in ims]
 rows, cache, log = [], {}, []
 md5 = lambda p: hashlib.md5(open(p, "rb").read()).hexdigest()

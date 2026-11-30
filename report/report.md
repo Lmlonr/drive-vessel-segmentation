@@ -88,9 +88,9 @@ According to the dataset documentation, the vessels were traced by observers tra
 
 Figure 1 shows three representative images: the images with the lowest, the median and the highest vessel fraction. Figure 2 shows the class balance for every image.
 
-![Representative training images: RGB image, green channel, manual vessel mask and overlay (lowest, median and highest vessel fraction)](../figures/fig0_dataset_examples.png)
+![Figure 1. Representative training images: RGB image, green channel, manual vessel mask and overlay (lowest, median and highest vessel fraction)](../figures/fig0_dataset_examples.png)
 
-![Vessel pixels as a percentage of the FOV for each training image](../figures/fig0b_class_balance.png)
+![Figure 2. Vessel pixels as a percentage of the FOV for each training image](../figures/fig0b_class_balance.png)
 
 The green channel shows the vessels with the highest contrast, which is why the models use it (Section 5). The images differ visibly in brightness and in the position of the optic disc, and the thinnest branches are only 1–2 px wide.
 
@@ -177,7 +177,7 @@ The checks show a clean dataset: no missing, corrupted or duplicated files, and 
 
 Figure 3 shows the processed images. CLAHE clearly increases the local contrast of small vessels (zoom), and after normalisation both variants have the same intensity range. In the augmented patches (bottom row), the mask outline lies exactly on the dark vessels after rotation and flipping.
 
-![Preprocessing of image 21. Top: RGB input, raw green channel, green + CLAHE, and both after z-score normalisation inside the FOV. Middle: zoom on a region with small vessels and its mask, and the distribution of normalised intensities inside the FOV. Bottom: augmented 48 × 48 training patches (CLAHE input) with the manual mask outline in green](../figures/fig0c_preprocessing.png)
+![Figure 3. Preprocessing of image 21. Top: RGB input, raw green channel, green + CLAHE, and both after z-score normalisation inside the FOV. Middle: zoom on a region with small vessels and its mask, and the distribution of normalised intensities inside the FOV. Bottom: augmented 48 × 48 training patches (CLAHE input) with the manual mask outline in green](../figures/fig0c_preprocessing.png)
 
 ## 5.2 Models and training
 
@@ -224,7 +224,7 @@ Figure 3 shows the processed images. CLAHE clearly increases the local contrast 
 
 *Table 9. Baseline hyperparameters (also stored in `results/baseline/config.json` and in every checkpoint).*
 
-![Training and validation curves of the baseline U-Net. Thin lines: individual folds; thick lines: mean of 5 folds. Dots: epoch of the saved best checkpoint (highest full-image validation Dice)](../figures/fig0d_baseline_curves.png)
+![Figure 4. Training and validation curves of the baseline U-Net. Thin lines: individual folds; thick lines: mean of 5 folds. Dots: epoch of the saved best checkpoint (highest full-image validation Dice)](../figures/fig0d_baseline_curves.png)
 
 **Curves.** Training and validation loss fall together in the first three epochs and flatten after epoch 5 as the learning rate decays. The gap between training and validation stays small (final loss 0.42 vs 0.46 on average), so the small network does not overfit within this budget. The validation Dice stops improving after epoch 6; the best checkpoint was at epoch 6–8 (mean 7.2). One fold (fold 2, validation images 21, 23, 34) has a clearly higher validation loss, which reflects harder validation images rather than overfitting, since its training loss is as low as in the other folds.
 
@@ -242,6 +242,8 @@ Figure 3 shows the processed images. CLAHE clearly increases the local contrast 
 The baseline reference result is a test **Dice of 0.790 ± 0.031**, which agrees with the U-Net / raw result of the main experiment (0.789, Section 6.1).
 
 ## 5.4 Pretrained encoders
+
+**Is transfer learning suitable here?** Arguments for it: DRIVE has only 20 labelled images, and the early layers of an ImageNet CNN detect generic edges, lines and local contrast, which are also what thin dark vessels consist of. Arguments against it: ImageNet contains natural RGB photographs of objects, while our input is one green channel of a fundus image and the targets are thin structures only 1–8 px wide; the deep, object-level ImageNet features are therefore not expected to transfer well, and a 0.5 M-parameter U-Net can already be trained from scratch on many thousands of patches. Because both views are plausible, we tested transfer learning experimentally instead of assuming it helps.
 
 To test whether ImageNet pre-training helps, we compared three pretrained CNN encoders inside one common segmentation framework: a **U-Net decoder from the `segmentation_models_pytorch` library**, with the encoders and weights from `timm` (`src/pretrained.py`).
 
@@ -328,13 +330,13 @@ The four configurations perform almost identically. The variation between folds 
 
 CLAHE raises thin-vessel sensitivity by about 0.005 for both models. This is the largest gain of any width class, but it is small. Thin vessels are 30% of all vessel pixels but 52–53% of the missed vessel pixels in every configuration.
 
-![Sensitivity by vessel width](../figures/fig2_width_sensitivity.png)
+![Figure 5. Sensitivity by vessel width](../figures/fig2_width_sensitivity.png)
 
 ## 6.3 Missed narrow vessels
 
-![Example results. White: correctly detected, red: missed vessel, blue: false positive](../figures/fig3_qualitative.png)
+![Figure 6. Example results. White: correctly detected, red: missed vessel, blue: false positive](../figures/fig3_qualitative.png)
 
-![Zoom on a region with thin vessels, for all four models](../figures/fig4_zoom_thin_vessels.png)
+![Figure 7. Zoom on a region with thin vessels, for all four models](../figures/fig4_zoom_thin_vessels.png)
 
 In the error maps, the missed vessels are mostly faint, low-contrast branches in the periphery. In the zoomed example, all four models miss the same thin branches. Some thin vessels are found only partly or are shifted by one pixel; because many vessels are only 1–2 px wide, such a shift counts as both a miss and a false positive, so part of the low thin-vessel sensitivity comes from the annotation boundary and not only from missed detection. Thick vessels are often slightly over-segmented.
 
@@ -374,7 +376,7 @@ The validation set mostly selected the last or nearly the last epoch and a thres
 
 *Table 13. Paired comparison with the baseline. \*Not significant after Bonferroni correction for three comparisons (threshold 0.017).*
 
-![Mean full-image validation Dice per epoch for the baseline and the three pretrained encoders](../figures/fig6_pretrained_val_curves.png)
+![Figure 8. Mean full-image validation Dice per epoch for the baseline and the three pretrained encoders](../figures/fig6_pretrained_val_curves.png)
 
 **Interpretation.** Pre-training mainly speeds up learning: after the first epoch the pretrained models already reach a validation Dice of about 0.73–0.74, compared with 0.66 for the baseline, and they stay ahead during training. At the end of the 8-epoch budget the difference is small. ResNet-18 and EfficientNet-B0 improve the test Dice by about 0.003 and are slightly more stable across folds (std 0.026 vs. 0.031); EfficientNet-B0 is better on 17 of 20 images, but the gain is not significant after correction. MobileNetV2 is on the level of the baseline. The pretrained models also need 5–8 times more parameters. A likely reason for the small gain is the domain gap: ImageNet features are learned from natural RGB photographs, whereas our input is a single green channel of a fundus image where the target structures are thin lines a few pixels wide, so most of what the model needs is learned during fine-tuning anyway.
 
@@ -455,24 +457,49 @@ The selected final model is the **U-Net with an ImageNet-pretrained EfficientNet
 * **The small gain of the pretrained models comes mostly from one image.** On image 34, EfficientNet-B0 and ResNet-18 reach a Dice of 0.59 vs. 0.54 for the scratch U-Net; on the other 19 images the mean difference is below 0.001 (Figure 9). The more complex models therefore do not perform better on typical images.
 * **Cost.** The pretrained models are 5–8.5 times larger and took 1.3–1.6 times longer per image on our CPU. For this task the scratch U-Net gives practically the same accuracy at a much lower cost.
 
-![Per-image test Dice of the four final models; images sorted by the scratch U-Net Dice](../figures/fig9_final_per_image_dice.png)
+![Figure 9. Per-image test Dice of the four final models; images sorted by the scratch U-Net Dice](../figures/fig9_final_per_image_dice.png)
 
-![Representative test images: best, median and worst image for the final model, with the error maps of the scratch U-Net and the EfficientNet-B0 model. White: correct vessel, red: missed vessel, blue: false positive](../figures/fig7_final_success_failure.png)
+![Figure 10. Representative test images: best, median and worst image for the final model, with the error maps of the scratch U-Net and the EfficientNet-B0 model. White: correct vessel, red: missed vessel, blue: false positive](../figures/fig7_final_success_failure.png)
 
-**Successes.** On typical images (e.g. image 35, Dice 0.84, and image 38, Dice 0.81) all large and medium vessels are found with correct topology, and most remaining errors are one-pixel shifts along the vessel borders (thin red/blue edges in Figure 7). Seventeen of the 20 images have a Dice between 0.78 and 0.84 for all models.
+**Successes.** On typical images (e.g. image 35, Dice 0.84, and image 38, Dice 0.81) all large and medium vessels are found with correct topology, and most remaining errors are one-pixel shifts along the vessel borders (thin red/blue edges in Figure 10). Seventeen of the 20 images have a Dice between 0.78 and 0.84 for all models.
 
 **Failures.** Two images are clearly harder for every model: **image 34** (Dice 0.54–0.59) shows a large bright atrophic area around the optic disc, and **image 23** (Dice 0.64–0.65) has low contrast and uneven, hazy illumination. These are properties of the images, not of one model: all four models fail on the same images (Figure 9).
 
-![Zoom on three typical difficult regions. Top: bright atrophic area in image 34, where wide vessels with unusual contrast are missed. Middle: optic disc of image 38 with false positives at the disc boundary and between vessels. Bottom: thin vessels near the macula in image 38](../figures/fig8_final_difficult_regions.png)
+![Figure 11. Zoom on three typical difficult regions. Top: bright atrophic area in image 34, where wide vessels with unusual contrast are missed. Middle: optic disc of image 38 with false positives at the disc boundary and between vessels. Bottom: thin vessels near the macula in image 38](../figures/fig8_final_difficult_regions.png)
 
-**Difficult regions and boundaries (Figure 8).**
+**Difficult regions and boundaries (Figure 11).**
 
 1. **Unusual background.** In the bright atrophic area of image 34 even wide vessels are missed (large red areas), because their contrast against the very bright, textured background is different from anything in the training patches. The pretrained encoders miss slightly less here, which explains most of their advantage.
 2. **Optic disc.** At the optic disc, where many vessels meet on a bright background, all models produce false positives between and around vessels (blue areas).
 3. **Thin vessels.** Thin vessels (1–2 px) are detected with a sensitivity of only 0.62–0.64 compared with 0.85–0.87 for wider vessels, and they make up 52–53% of all missed vessel pixels although they are only 30% of the vessel pixels. Many of them are faint, low-contrast branches near the macula and in the periphery.
 4. **Vessel borders.** About 80% of all false-positive pixels lie within 2 px of a reference vessel, i.e. they are border errors (vessels drawn slightly too wide or shifted) rather than false detections in the background. For 1–2 px vessels, a one-pixel shift counts as both a miss and a false positive, which partly reflects the uncertainty of the manual annotation at vessel borders.
 
-# 7. Limitations
+# 7. Demonstration and Reproducibility
+
+**Demo.** `src/demo.py` loads a saved model and segments the vessels of an unseen fundus image: it applies the training preprocessing, predicts the vessel probability with 48 × 48 sliding windows, thresholds it at 0.5 and draws the predicted mask over the image. By default it uses the final model (U-Net + EfficientNet-B0, `models/final_efficientnet_b0.pt`); `--model unet` uses the small scratch U-Net. Figure 12 shows the result on image 01 of the **official DRIVE test set**, which was never used in any part of development. If no FOV mask is given, the field of view is estimated from the image, and images of another size are resized to the DRIVE resolution, with the mask resized back by nearest-neighbour interpolation.
+
+![Figure 12. Demo on an unseen image (official DRIVE test image 01): input, predicted vessel probability and predicted mask (green) over the image, U-Net + EfficientNet-B0](../figures/fig10_demo_unseen_test01.png)
+
+**Can another person run it?** We tested the instructions of the README from a clean setup: a fresh clone of the repository, a new Python virtual environment and `pip install -r requirements.txt` (about 2 minutes). The demo then ran without changes on unseen test images and on an image of a different size, and the training sanity check (`src/baseline.py sanity`) reproduced exactly the same numbers as in Table 8.
+
+**Submission checklist.**
+
+| Item | Where |
+|---|---|
+| Source code, dependencies, install and run instructions | `src/`, `requirements.txt` (exact versions in `requirements-lock.txt`), `README.md` |
+| Dataset source, subset, preprocessing, partitions | Sections 3–5.1; `results/folds.json`; inner validation split in `src/validate.py` |
+| Saved final model weights | `models/final_efficientnet_b0.pt`, `models/unet_scratch.pt`; scratch U-Net 5-fold checkpoints in `results/baseline/checkpoints/` |
+| Sources of pretrained weights | timm ImageNet-1k weights, links in README Section 3 and Section 5.5 |
+| Report: objective, dataset, CNN architectures, transfer-learning suitability, frozen / fine-tuning experiments, results, error analysis, limitations, conclusion | Sections 1, 3, 5.2–5.5, 6, 8, 9 |
+| Training curves, comparison table, prediction examples | Figures 4 and 8 (curves), Tables 12, 20–21 (comparison), Figures 6, 7 and 10–12 (predictions) |
+| Presentation slides, working demo, individual contribution table | `slides/`, `src/demo.py`, Table 2 |
+| Acknowledgements | Section 10 |
+| Test set kept separate | test folds used only for the final evaluation (Section 4); the official DRIVE test images only in the demo |
+| Experiment records | `results/`: partitions, per-epoch histories, training logs, per-image metrics, summary tables |
+
+*Table 23. Final submission checklist.*
+
+# 8. Limitations
 
 * Only 20 images are available (4 per fold), so differences below about 0.01 Dice cannot be resolved.
 * We used one random outer split, one random inner validation split and one random seed per fold.
@@ -481,6 +508,14 @@ The selected final model is the **U-Net with an ImageNet-pretrained EfficientNet
 * Only one annotator is available, and the thinnest vessels are the most subjective.
 * A pixel-wise sensitivity is strict for 1–2 px vessels; a tolerance-based metric would be fairer.
 
-# 8. Conclusion
+# 9. Conclusion
 
 With image-level cross-validation on DRIVE, the patch-based U-Net reaches a Dice of about 0.79. The residual U-Net and CLAHE preprocessing did not change this in a meaningful way; CLAHE gave only a small gain in AUC and in thin-vessel sensitivity. ImageNet-pretrained encoders (ResNet-18, MobileNetV2, EfficientNet-B0) learn faster than the scratch baseline but improve the final test Dice only slightly (at most +0.003, 0.793 vs. 0.790), which is not statistically significant. Freezing the encoder first and fine-tuning only its later blocks was worse than full fine-tuning within the same 8-epoch budget, and class weighting or a Tversky loss raised thin-vessel sensitivity (up to 0.69 from 0.63) at the cost of precision and Dice. Selected on validation Dice, the final model is the U-Net with a fully fine-tuned EfficientNet-B0 encoder, with the scratch U-Net as a nearly equal, much smaller alternative. On the held-out test images the final model reaches a Dice of 0.793 and an IoU of 0.661; its small advantage over the scratch U-Net (Dice 0.790, IoU 0.657) comes almost entirely from one difficult image, while it is 8.5 times larger and about 1.3 times slower, so in practice the scratch U-Net is the better trade-off. Narrow vessels remain the main weakness of all models: they are under a third of the vessel pixels but over half of the missed ones.
+
+# 10. Acknowledgements and References
+
+**Dataset.** DRIVE: J. Staal, M. D. Abràmoff, M. Niemeijer, M. A. Viergever, B. van Ginneken, "Ridge-based vessel segmentation in color images of the retina", *IEEE Transactions on Medical Imaging* 23(4), 501–509, 2004. <https://drive.grand-challenge.org/>
+
+**Pretrained models.** ImageNet-1k weights from PyTorch Image Models (timm), R. Wightman, <https://github.com/huggingface/pytorch-image-models>, for ResNet-18 (K. He et al., "Deep residual learning for image recognition", CVPR 2016), MobileNetV2 (M. Sandler et al., CVPR 2018) and EfficientNet-B0 (M. Tan, Q. Le, ICML 2019). ImageNet: J. Deng et al., CVPR 2009.
+
+**Reused code and libraries.** The U-Net decoder with pretrained encoders comes from segmentation_models_pytorch (P. Iakubovskii, <https://github.com/qubvel-org/segmentation_models.pytorch>). We also used PyTorch, OpenCV (CLAHE), scikit-image (skeletonisation), SciPy, scikit-learn, NumPy, pandas and Matplotlib. The U-Net architecture follows O. Ronneberger, P. Fischer, T. Brox, "U-Net: Convolutional networks for biomedical image segmentation", MICCAI 2015. All other code in the repository was written for this project.
