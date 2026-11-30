@@ -1,0 +1,197 @@
+KERAS_GPU {'compute_capability': (7, 5), 'device_name': 'Tesla T4'}
+KERAS_FIT_START scratch 1
+KERAS_EPOCH scratch fold 1/5 epoch 1/8 scratch val Dice 0.0982
+KERAS_EPOCH scratch fold 1/5 epoch 2/8 scratch val Dice 0.4827
+KERAS_EPOCH scratch fold 1/5 epoch 3/8 scratch val Dice 0.6484
+KERAS_EPOCH scratch fold 1/5 epoch 4/8 scratch val Dice 0.6410
+KERAS_EPOCH scratch fold 1/5 epoch 5/8 scratch val Dice 0.6658
+KERAS_EPOCH scratch fold 1/5 epoch 6/8 scratch val Dice 0.7094
+KERAS_EPOCH scratch fold 1/5 epoch 7/8 scratch val Dice 0.7186
+KERAS_EPOCH scratch fold 1/5 epoch 8/8 scratch val Dice 0.7018
+KERAS_FIT_START resnet18 1
+KERAS_EPOCH resnet18 fold 1/5 epoch 1/8 frozen val Dice 0.4343
+KERAS_EPOCH resnet18 fold 1/5 epoch 2/8 frozen val Dice 0.7017
+KERAS_EPOCH resnet18 fold 1/5 epoch 3/8 frozen val Dice 0.7051
+KERAS_EPOCH resnet18 fold 1/5 epoch 4/8 fine_tuned val Dice 0.6974
+KERAS_EPOCH resnet18 fold 1/5 epoch 5/8 fine_tuned val Dice 0.7396
+KERAS_EPOCH resnet18 fold 1/5 epoch 6/8 fine_tuned val Dice 0.7286
+KERAS_EPOCH resnet18 fold 1/5 epoch 7/8 fine_tuned val Dice 0.7288
+KERAS_EPOCH resnet18 fold 1/5 epoch 8/8 fine_tuned val Dice 0.7323
+KERAS_FIT_START mobilenet_v2 1
+KERAS_EPOCH mobilenet_v2 fold 1/5 epoch 1/8 frozen val Dice 0.6216
+KERAS_EPOCH mobilenet_v2 fold 1/5 epoch 2/8 frozen val Dice 0.6891
+KERAS_EPOCH mobilenet_v2 fold 1/5 epoch 3/8 frozen val Dice 0.6866
+KERAS_EPOCH mobilenet_v2 fold 1/5 epoch 4/8 fine_tuned val Dice 0.7035
+KERAS_EPOCH mobilenet_v2 fold 1/5 epoch 5/8 fine_tuned val Dice 0.6926
+KERAS_EPOCH mobilenet_v2 fold 1/5 epoch 6/8 fine_tuned val Dice 0.7153
+KERAS_EPOCH mobilenet_v2 fold 1/5 epoch 7/8 fine_tuned val Dice 0.7291
+KERAS_EPOCH mobilenet_v2 fold 1/5 epoch 8/8 fine_tuned val Dice 0.7093
+KERAS_FIT_START efficientnet_b0 1
+KERAS_EPOCH efficientnet_b0 fold 1/5 epoch 1/8 frozen val Dice 0.6857
+KERAS_EPOCH efficientnet_b0 fold 1/5 epoch 2/8 frozen val Dice 0.7241
+KERAS_EPOCH efficientnet_b0 fold 1/5 epoch 3/8 frozen val Dice 0.7291
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1795996500.921525     141 meta_optimizer.cc:967] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape infunctional_1/encoder_stage_3_1/stage_dropout_2_1/stateless_dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer
+KERAS_EPOCH efficientnet_b0 fold 1/5 epoch 4/8 fine_tuned val Dice 0.7449
+KERAS_EPOCH efficientnet_b0 fold 1/5 epoch 5/8 fine_tuned val Dice 0.7541
+KERAS_EPOCH efficientnet_b0 fold 1/5 epoch 6/8 fine_tuned val Dice 0.7502
+KERAS_EPOCH efficientnet_b0 fold 1/5 epoch 7/8 fine_tuned val Dice 0.7678
+KERAS_EPOCH efficientnet_b0 fold 1/5 epoch 8/8 fine_tuned val Dice 0.7646
+KERAS_FIT_START scratch 2
+KERAS_EPOCH scratch fold 2/5 epoch 1/8 scratch val Dice 0.2093
+KERAS_EPOCH scratch fold 2/5 epoch 2/8 scratch val Dice 0.4185
+KERAS_EPOCH scratch fold 2/5 epoch 3/8 scratch val Dice 0.4670
+KERAS_EPOCH scratch fold 2/5 epoch 4/8 scratch val Dice 0.6232
+KERAS_EPOCH scratch fold 2/5 epoch 5/8 scratch val Dice 0.5969
+KERAS_EPOCH scratch fold 2/5 epoch 6/8 scratch val Dice 0.6495
+KERAS_EPOCH scratch fold 2/5 epoch 7/8 scratch val Dice 0.6518
+KERAS_EPOCH scratch fold 2/5 epoch 8/8 scratch val Dice 0.6683
+KERAS_FIT_START resnet18 2
+KERAS_EPOCH resnet18 fold 2/5 epoch 1/8 frozen val Dice 0.4527
+KERAS_EPOCH resnet18 fold 2/5 epoch 2/8 frozen val Dice 0.6152
+KERAS_EPOCH resnet18 fold 2/5 epoch 3/8 frozen val Dice 0.6792
+KERAS_EPOCH resnet18 fold 2/5 epoch 4/8 fine_tuned val Dice 0.6673
+KERAS_EPOCH resnet18 fold 2/5 epoch 5/8 fine_tuned val Dice 0.6740
+KERAS_EPOCH resnet18 fold 2/5 epoch 6/8 fine_tuned val Dice 0.6910
+KERAS_EPOCH resnet18 fold 2/5 epoch 7/8 fine_tuned val Dice 0.6939
+KERAS_EPOCH resnet18 fold 2/5 epoch 8/8 fine_tuned val Dice 0.6998
+KERAS_FIT_START mobilenet_v2 2
+KERAS_EPOCH mobilenet_v2 fold 2/5 epoch 1/8 frozen val Dice 0.6315
+KERAS_EPOCH mobilenet_v2 fold 2/5 epoch 2/8 frozen val Dice 0.6506
+KERAS_EPOCH mobilenet_v2 fold 2/5 epoch 3/8 frozen val Dice 0.6683
+KERAS_EPOCH mobilenet_v2 fold 2/5 epoch 4/8 fine_tuned val Dice 0.6928
+KERAS_EPOCH mobilenet_v2 fold 2/5 epoch 5/8 fine_tuned val Dice 0.6859
+KERAS_EPOCH mobilenet_v2 fold 2/5 epoch 6/8 fine_tuned val Dice 0.7033
+KERAS_EPOCH mobilenet_v2 fold 2/5 epoch 7/8 fine_tuned val Dice 0.6906
+KERAS_EPOCH mobilenet_v2 fold 2/5 epoch 8/8 fine_tuned val Dice 0.6961
+KERAS_FIT_START efficientnet_b0 2
+KERAS_EPOCH efficientnet_b0 fold 2/5 epoch 1/8 frozen val Dice 0.6343
+KERAS_EPOCH efficientnet_b0 fold 2/5 epoch 2/8 frozen val Dice 0.6553
+KERAS_EPOCH efficientnet_b0 fold 2/5 epoch 3/8 frozen val Dice 0.6997
+E0000 00:00:1795996700.470509     141 meta_optimizer.cc:967] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape infunctional_1/encoder_stage_3_1/stage_dropout_2_1/stateless_dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer
+KERAS_EPOCH efficientnet_b0 fold 2/5 epoch 4/8 fine_tuned val Dice 0.7130
+KERAS_EPOCH efficientnet_b0 fold 2/5 epoch 5/8 fine_tuned val Dice 0.7019
+KERAS_EPOCH efficientnet_b0 fold 2/5 epoch 6/8 fine_tuned val Dice 0.7266
+KERAS_EPOCH efficientnet_b0 fold 2/5 epoch 7/8 fine_tuned val Dice 0.7207
+KERAS_EPOCH efficientnet_b0 fold 2/5 epoch 8/8 fine_tuned val Dice 0.7244
+KERAS_FIT_START scratch 3
+KERAS_EPOCH scratch fold 3/5 epoch 1/8 scratch val Dice 0.2926
+KERAS_EPOCH scratch fold 3/5 epoch 2/8 scratch val Dice 0.5507
+KERAS_EPOCH scratch fold 3/5 epoch 3/8 scratch val Dice 0.5449
+KERAS_EPOCH scratch fold 3/5 epoch 4/8 scratch val Dice 0.6438
+KERAS_EPOCH scratch fold 3/5 epoch 5/8 scratch val Dice 0.6740
+KERAS_EPOCH scratch fold 3/5 epoch 6/8 scratch val Dice 0.6896
+KERAS_EPOCH scratch fold 3/5 epoch 7/8 scratch val Dice 0.6417
+KERAS_EPOCH scratch fold 3/5 epoch 8/8 scratch val Dice 0.6900
+KERAS_FIT_START resnet18 3
+KERAS_EPOCH resnet18 fold 3/5 epoch 1/8 frozen val Dice 0.3665
+KERAS_EPOCH resnet18 fold 3/5 epoch 2/8 frozen val Dice 0.6441
+KERAS_EPOCH resnet18 fold 3/5 epoch 3/8 frozen val Dice 0.6605
+KERAS_EPOCH resnet18 fold 3/5 epoch 4/8 fine_tuned val Dice 0.7309
+KERAS_EPOCH resnet18 fold 3/5 epoch 5/8 fine_tuned val Dice 0.7224
+KERAS_EPOCH resnet18 fold 3/5 epoch 6/8 fine_tuned val Dice 0.7214
+KERAS_EPOCH resnet18 fold 3/5 epoch 7/8 fine_tuned val Dice 0.7336
+KERAS_EPOCH resnet18 fold 3/5 epoch 8/8 fine_tuned val Dice 0.7271
+KERAS_FIT_START mobilenet_v2 3
+KERAS_EPOCH mobilenet_v2 fold 3/5 epoch 1/8 frozen val Dice 0.5942
+KERAS_EPOCH mobilenet_v2 fold 3/5 epoch 2/8 frozen val Dice 0.6212
+KERAS_EPOCH mobilenet_v2 fold 3/5 epoch 3/8 frozen val Dice 0.6526
+KERAS_EPOCH mobilenet_v2 fold 3/5 epoch 4/8 fine_tuned val Dice 0.7014
+KERAS_EPOCH mobilenet_v2 fold 3/5 epoch 5/8 fine_tuned val Dice 0.7192
+KERAS_EPOCH mobilenet_v2 fold 3/5 epoch 6/8 fine_tuned val Dice 0.7205
+KERAS_EPOCH mobilenet_v2 fold 3/5 epoch 7/8 fine_tuned val Dice 0.7322
+KERAS_EPOCH mobilenet_v2 fold 3/5 epoch 8/8 fine_tuned val Dice 0.7353
+KERAS_FIT_START efficientnet_b0 3
+KERAS_EPOCH efficientnet_b0 fold 3/5 epoch 1/8 frozen val Dice 0.6667
+KERAS_EPOCH efficientnet_b0 fold 3/5 epoch 2/8 frozen val Dice 0.7206
+KERAS_EPOCH efficientnet_b0 fold 3/5 epoch 3/8 frozen val Dice 0.7318
+E0000 00:00:1795996903.909408     141 meta_optimizer.cc:967] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape infunctional_1/encoder_stage_3_1/stage_dropout_2_1/stateless_dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer
+KERAS_EPOCH efficientnet_b0 fold 3/5 epoch 4/8 fine_tuned val Dice 0.7401
+KERAS_EPOCH efficientnet_b0 fold 3/5 epoch 5/8 fine_tuned val Dice 0.7522
+KERAS_EPOCH efficientnet_b0 fold 3/5 epoch 6/8 fine_tuned val Dice 0.7492
+KERAS_EPOCH efficientnet_b0 fold 3/5 epoch 7/8 fine_tuned val Dice 0.7419
+KERAS_EPOCH efficientnet_b0 fold 3/5 epoch 8/8 fine_tuned val Dice 0.7459
+KERAS_FIT_START scratch 4
+KERAS_EPOCH scratch fold 4/5 epoch 1/8 scratch val Dice 0.0691
+KERAS_EPOCH scratch fold 4/5 epoch 2/8 scratch val Dice 0.5665
+KERAS_EPOCH scratch fold 4/5 epoch 3/8 scratch val Dice 0.5917
+KERAS_EPOCH scratch fold 4/5 epoch 4/8 scratch val Dice 0.5734
+KERAS_EPOCH scratch fold 4/5 epoch 5/8 scratch val Dice 0.6122
+KERAS_EPOCH scratch fold 4/5 epoch 6/8 scratch val Dice 0.6095
+KERAS_EPOCH scratch fold 4/5 epoch 7/8 scratch val Dice 0.6253
+KERAS_EPOCH scratch fold 4/5 epoch 8/8 scratch val Dice 0.6895
+KERAS_FIT_START resnet18 4
+KERAS_EPOCH resnet18 fold 4/5 epoch 1/8 frozen val Dice 0.5868
+KERAS_EPOCH resnet18 fold 4/5 epoch 2/8 frozen val Dice 0.6586
+KERAS_EPOCH resnet18 fold 4/5 epoch 3/8 frozen val Dice 0.6819
+KERAS_EPOCH resnet18 fold 4/5 epoch 4/8 fine_tuned val Dice 0.6771
+KERAS_EPOCH resnet18 fold 4/5 epoch 5/8 fine_tuned val Dice 0.6780
+KERAS_EPOCH resnet18 fold 4/5 epoch 6/8 fine_tuned val Dice 0.6589
+KERAS_EPOCH resnet18 fold 4/5 epoch 7/8 fine_tuned val Dice 0.6819
+KERAS_EPOCH resnet18 fold 4/5 epoch 8/8 fine_tuned val Dice 0.6991
+KERAS_FIT_START mobilenet_v2 4
+KERAS_EPOCH mobilenet_v2 fold 4/5 epoch 1/8 frozen val Dice 0.5873
+KERAS_EPOCH mobilenet_v2 fold 4/5 epoch 2/8 frozen val Dice 0.6285
+KERAS_EPOCH mobilenet_v2 fold 4/5 epoch 3/8 frozen val Dice 0.6708
+KERAS_EPOCH mobilenet_v2 fold 4/5 epoch 4/8 fine_tuned val Dice 0.6824
+KERAS_EPOCH mobilenet_v2 fold 4/5 epoch 5/8 fine_tuned val Dice 0.6688
+KERAS_EPOCH mobilenet_v2 fold 4/5 epoch 6/8 fine_tuned val Dice 0.6591
+KERAS_EPOCH mobilenet_v2 fold 4/5 epoch 7/8 fine_tuned val Dice 0.6555
+KERAS_EPOCH mobilenet_v2 fold 4/5 epoch 8/8 fine_tuned val Dice 0.6867
+KERAS_FIT_START efficientnet_b0 4
+KERAS_EPOCH efficientnet_b0 fold 4/5 epoch 1/8 frozen val Dice 0.6522
+KERAS_EPOCH efficientnet_b0 fold 4/5 epoch 2/8 frozen val Dice 0.6427
+KERAS_EPOCH efficientnet_b0 fold 4/5 epoch 3/8 frozen val Dice 0.5937
+E0000 00:00:1795997108.240553     141 meta_optimizer.cc:967] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape infunctional_1/encoder_stage_3_1/stage_dropout_2_1/stateless_dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer
+KERAS_EPOCH efficientnet_b0 fold 4/5 epoch 4/8 fine_tuned val Dice 0.6495
+KERAS_EPOCH efficientnet_b0 fold 4/5 epoch 5/8 fine_tuned val Dice 0.6755
+KERAS_EPOCH efficientnet_b0 fold 4/5 epoch 6/8 fine_tuned val Dice 0.6219
+KERAS_EPOCH efficientnet_b0 fold 4/5 epoch 7/8 fine_tuned val Dice 0.6463
+KERAS_EPOCH efficientnet_b0 fold 4/5 epoch 8/8 fine_tuned val Dice 0.6653
+KERAS_FIT_START scratch 5
+KERAS_EPOCH scratch fold 5/5 epoch 1/8 scratch val Dice 0.2087
+KERAS_EPOCH scratch fold 5/5 epoch 2/8 scratch val Dice 0.6109
+KERAS_EPOCH scratch fold 5/5 epoch 3/8 scratch val Dice 0.6691
+KERAS_EPOCH scratch fold 5/5 epoch 4/8 scratch val Dice 0.6775
+KERAS_EPOCH scratch fold 5/5 epoch 5/8 scratch val Dice 0.6944
+KERAS_EPOCH scratch fold 5/5 epoch 6/8 scratch val Dice 0.7236
+KERAS_EPOCH scratch fold 5/5 epoch 7/8 scratch val Dice 0.7116
+KERAS_EPOCH scratch fold 5/5 epoch 8/8 scratch val Dice 0.7292
+KERAS_FIT_START resnet18 5
+KERAS_EPOCH resnet18 fold 5/5 epoch 1/8 frozen val Dice 0.6273
+KERAS_EPOCH resnet18 fold 5/5 epoch 2/8 frozen val Dice 0.7027
+KERAS_EPOCH resnet18 fold 5/5 epoch 3/8 frozen val Dice 0.7210
+KERAS_EPOCH resnet18 fold 5/5 epoch 4/8 fine_tuned val Dice 0.7273
+KERAS_EPOCH resnet18 fold 5/5 epoch 5/8 fine_tuned val Dice 0.7246
+KERAS_EPOCH resnet18 fold 5/5 epoch 6/8 fine_tuned val Dice 0.7162
+KERAS_EPOCH resnet18 fold 5/5 epoch 7/8 fine_tuned val Dice 0.7352
+KERAS_EPOCH resnet18 fold 5/5 epoch 8/8 fine_tuned val Dice 0.7499
+KERAS_FIT_START mobilenet_v2 5
+KERAS_EPOCH mobilenet_v2 fold 5/5 epoch 1/8 frozen val Dice 0.6475
+KERAS_EPOCH mobilenet_v2 fold 5/5 epoch 2/8 frozen val Dice 0.6976
+KERAS_EPOCH mobilenet_v2 fold 5/5 epoch 3/8 frozen val Dice 0.7165
+KERAS_EPOCH mobilenet_v2 fold 5/5 epoch 4/8 fine_tuned val Dice 0.7299
+KERAS_EPOCH mobilenet_v2 fold 5/5 epoch 5/8 fine_tuned val Dice 0.7388
+KERAS_EPOCH mobilenet_v2 fold 5/5 epoch 6/8 fine_tuned val Dice 0.7185
+KERAS_EPOCH mobilenet_v2 fold 5/5 epoch 7/8 fine_tuned val Dice 0.7364
+KERAS_EPOCH mobilenet_v2 fold 5/5 epoch 8/8 fine_tuned val Dice 0.7371
+KERAS_FIT_START efficientnet_b0 5
+KERAS_EPOCH efficientnet_b0 fold 5/5 epoch 1/8 frozen val Dice 0.6518
+KERAS_EPOCH efficientnet_b0 fold 5/5 epoch 2/8 frozen val Dice 0.7217
+KERAS_EPOCH efficientnet_b0 fold 5/5 epoch 3/8 frozen val Dice 0.7410
+E0000 00:00:1795997319.669371     141 meta_optimizer.cc:967] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape infunctional_1/encoder_stage_3_1/stage_dropout_2_1/stateless_dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer
+KERAS_EPOCH efficientnet_b0 fold 5/5 epoch 4/8 fine_tuned val Dice 0.7504
+KERAS_EPOCH efficientnet_b0 fold 5/5 epoch 5/8 fine_tuned val Dice 0.7426
+KERAS_EPOCH efficientnet_b0 fold 5/5 epoch 6/8 fine_tuned val Dice 0.7274
+KERAS_EPOCH efficientnet_b0 fold 5/5 epoch 7/8 fine_tuned val Dice 0.7435
+KERAS_EPOCH efficientnet_b0 fold 5/5 epoch 8/8 fine_tuned val Dice 0.7539
+                           accuracy      dice       iou
+model           framework                              
+efficientnet_b0 keras      0.928519  0.729511  0.576385
+                pytorch    0.928769  0.730396  0.577438
+mobilenet_v2    keras      0.924943  0.713428  0.556759
+                pytorch    0.927450  0.720476  0.565110
+resnet18        keras      0.927069  0.718958  0.562713
+                pytorch    0.931624  0.724343  0.570216
+scratch         keras      0.926461  0.698563  0.540256
+                pytorch    0.924335  0.699704  0.541028

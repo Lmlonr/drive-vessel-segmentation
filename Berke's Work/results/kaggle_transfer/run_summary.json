@@ -1,0 +1,52 @@
+{
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "checkpoint": "efficientnet_b0_fold0/best.pt",
+  "demo_model": "efficientnet_b0",
+  "metrics": {
+    "efficientnet_b0": {
+      "dice": 0.7303964905,
+      "iou": 0.5774375339,
+      "sensitivity": 0.7787537311,
+      "precision": 0.6972271877,
+      "parameters": 3999197.0,
+      "forward_ms": 19.0085209,
+      "scratch_val_dice": null,
+      "frozen_val_dice": 0.7109050876,
+      "fine_tuned_val_dice": 0.7344583264
+    },
+    "mobilenet_v2": {
+      "dice": 0.7204768831,
+      "iou": 0.5651110661,
+      "sensitivity": 0.75686823,
+      "precision": 0.6977203867,
+      "parameters": 2202849.0,
+      "forward_ms": 17.0319186,
+      "scratch_val_dice": null,
+      "frozen_val_dice": 0.6758433131,
+      "fine_tuned_val_dice": 0.7225512546
+    },
+    "resnet18": {
+      "dice": 0.7243420554,
+      "iou": 0.5702150406,
+      "sensitivity": 0.7334166315,
+      "precision": 0.7284622401,
+      "parameters": 11833761.0,
+      "forward_ms": 30.2338938,
+      "scratch_val_dice": null,
+      "frozen_val_dice": 0.6929056689,
+      "fine_tuned_val_dice": 0.7275177736
+    },
+    "scratch": {
+      "dice": 0.6997036973,
+      "iou": 0.541027811,
+      "sensitivity": 0.7070172301,
+      "precision": 0.7065718401,
+      "parameters": 567153.0,
+      "forward_ms": 11.4476977,
+      "scratch_val_dice": 0.6894935174,
+      "frozen_val_dice": null,
+      "fine_tuned_val_dice": null
+    }
+  }
+}

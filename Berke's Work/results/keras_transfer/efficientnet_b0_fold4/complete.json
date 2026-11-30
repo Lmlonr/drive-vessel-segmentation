@@ -1,0 +1,113 @@
+{
+  "model": "efficientnet_b0",
+  "fold": 4,
+  "best_val": 0.7538934500808582,
+  "best_epoch": 8,
+  "phases": {
+    "frozen": 0.7410090077020612,
+    "fine_tuned": 0.7538934500808582
+  },
+  "initial_parity_error": 1.6391277313232422e-07,
+  "history": [
+    {
+      "epoch": 1,
+      "stage": "frozen",
+      "train_loss": 1.097321629524231,
+      "validation_dice": 0.6517956327855423
+    },
+    {
+      "epoch": 2,
+      "stage": "frozen",
+      "train_loss": 0.9455698132514954,
+      "validation_dice": 0.7217407146681238
+    },
+    {
+      "epoch": 3,
+      "stage": "frozen",
+      "train_loss": 0.8336747288703918,
+      "validation_dice": 0.7410090077020612
+    },
+    {
+      "epoch": 4,
+      "stage": "fine_tuned",
+      "train_loss": 0.7883855700492859,
+      "validation_dice": 0.7504434191667574
+    },
+    {
+      "epoch": 5,
+      "stage": "fine_tuned",
+      "train_loss": 0.7708457112312317,
+      "validation_dice": 0.7425733530162266
+    },
+    {
+      "epoch": 6,
+      "stage": "fine_tuned",
+      "train_loss": 0.7329881191253662,
+      "validation_dice": 0.727394282704938
+    },
+    {
+      "epoch": 7,
+      "stage": "fine_tuned",
+      "train_loss": 0.7389371991157532,
+      "validation_dice": 0.7434546524363586
+    },
+    {
+      "epoch": 8,
+      "stage": "fine_tuned",
+      "train_loss": 0.7036535739898682,
+      "validation_dice": 0.7538934500808582
+    }
+  ],
+  "keras": [
+    {
+      "image": "23",
+      "dice": 0.5931154483822781,
+      "iou": 0.4215807528061046,
+      "accuracy": 0.8913741799489016
+    },
+    {
+      "image": "31",
+      "dice": 0.6920241652308565,
+      "iou": 0.5290802374441406,
+      "accuracy": 0.9379844620796571
+    },
+    {
+      "image": "33",
+      "dice": 0.7416663745662309,
+      "iou": 0.58940360455723,
+      "accuracy": 0.9352765019452177
+    },
+    {
+      "image": "37",
+      "dice": 0.7647220916473506,
+      "iou": 0.619068864161243,
+      "accuracy": 0.9361096194307748
+    }
+  ],
+  "pytorch": [
+    {
+      "image": "23",
+      "dice": 0.594672354779503,
+      "iou": 0.42315566537239674,
+      "accuracy": 0.8925749494931788
+    },
+    {
+      "image": "31",
+      "dice": 0.6979960985990424,
+      "iou": 0.5360937074366657,
+      "accuracy": 0.9401671490243785
+    },
+    {
+      "image": "33",
+      "dice": 0.7434606583348002,
+      "iou": 0.5916732040793455,
+      "accuracy": 0.9360054097252105
+    },
+    {
+      "image": "37",
+      "dice": 0.762587845552643,
+      "iou": 0.616276349647805,
+      "accuracy": 0.9350180028698951
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "python": "3.13.16",
+  "keras": "3.13.2",
+  "tensorflow": "2.21.0",
+  "gpu": "Tesla T4",
+  "demo_checkpoint": "efficientnet_b0_fold0/best.weights.h5"
+}

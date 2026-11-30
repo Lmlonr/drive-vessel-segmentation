@@ -1,0 +1,145 @@
+{
+  "model": "scratch",
+  "fold": 0,
+  "best_val": 0.7201110799352134,
+  "best_epoch": 8,
+  "phase_peaks": {
+    "scratch": 0.7201110799352134
+  },
+  "parameters": 567153,
+  "ms": 10.637485500001276,
+  "heldout": [
+    {
+      "image": "26",
+      "loss": 0.7970658540725708,
+      "dice": 0.6899123380871386,
+      "iou": 0.5266153999800259,
+      "sensitivity": 0.7670933954029677,
+      "precision": 0.6268426058012363
+    },
+    {
+      "image": "32",
+      "loss": 0.6702366471290588,
+      "dice": 0.7387417565162776,
+      "iou": 0.5857180798087777,
+      "sensitivity": 0.6545110550526785,
+      "precision": 0.8478542938151761
+    },
+    {
+      "image": "38",
+      "loss": 0.6786012053489685,
+      "dice": 0.6828557552209811,
+      "iou": 0.5184365781710915,
+      "sensitivity": 0.592478140253538,
+      "precision": 0.8057691389273605
+    },
+    {
+      "image": "39",
+      "loss": 0.719627857208252,
+      "dice": 0.7114663408508545,
+      "iou": 0.552151925406943,
+      "sensitivity": 0.7394877945534076,
+      "precision": 0.6854909911382885
+    }
+  ],
+  "curve": [
+    {
+      "model": "scratch",
+      "fold": 0,
+      "epoch": 1,
+      "stage": "scratch",
+      "train_loss": 1.3818776309490204,
+      "val_loss": 1.3051590025424957,
+      "val_dice": 0.010736118820953634
+    },
+    {
+      "model": "scratch",
+      "fold": 0,
+      "epoch": 2,
+      "stage": "scratch",
+      "train_loss": 1.2223206559816997,
+      "val_loss": 1.070759117603302,
+      "val_dice": 0.49905449432723836
+    },
+    {
+      "model": "scratch",
+      "fold": 0,
+      "epoch": 3,
+      "stage": "scratch",
+      "train_loss": 1.0991257578134537,
+      "val_loss": 1.0035595148801804,
+      "val_dice": 0.5933701849471613
+    },
+    {
+      "model": "scratch",
+      "fold": 0,
+      "epoch": 4,
+      "stage": "scratch",
+      "train_loss": 0.9918957427144051,
+      "val_loss": 0.8792854994535446,
+      "val_dice": 0.6893115838390279
+    },
+    {
+      "model": "scratch",
+      "fold": 0,
+      "epoch": 5,
+      "stage": "scratch",
+      "train_loss": 0.923422726492087,
+      "val_loss": 0.9508226215839386,
+      "val_dice": 0.656932491172908
+    },
+    {
+      "model": "scratch",
+      "fold": 0,
+      "epoch": 6,
+      "stage": "scratch",
+      "train_loss": 0.8636484071612358,
+      "val_loss": 0.7666274011135101,
+      "val_dice": 0.7077593977684548
+    },
+    {
+      "model": "scratch",
+      "fold": 0,
+      "epoch": 7,
+      "stage": "scratch",
+      "train_loss": 0.808767336110274,
+      "val_loss": 0.700939416885376,
+      "val_dice": 0.7101049348237366
+    },
+    {
+      "model": "scratch",
+      "fold": 0,
+      "epoch": 8,
+      "stage": "scratch",
+      "train_loss": 0.7738262837131819,
+      "val_loss": 0.6821774989366531,
+      "val_dice": 0.7201110799352134
+    }
+  ],
+  "train": [
+    "21",
+    "23",
+    "25",
+    "28",
+    "29",
+    "30",
+    "31",
+    "33",
+    "34",
+    "36",
+    "37",
+    "40"
+  ],
+  "validation": [
+    "22",
+    "24",
+    "27",
+    "35"
+  ],
+  "evaluation": [
+    "26",
+    "32",
+    "38",
+    "39"
+  ]
+}

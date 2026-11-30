@@ -1,0 +1,146 @@
+{
+  "model": "mobilenet_v2",
+  "fold": 0,
+  "best_val": 0.7443062689599174,
+  "best_epoch": 8,
+  "phase_peaks": {
+    "frozen": 0.7089138531571437,
+    "fine_tuned": 0.7443062689599174
+  },
+  "parameters": 2202849,
+  "ms": 15.884448999997858,
+  "heldout": [
+    {
+      "image": "26",
+      "loss": 0.8530523777008057,
+      "dice": 0.7558947949236712,
+      "iou": 0.6075810886727181,
+      "sensitivity": 0.7473450683735816,
+      "precision": 0.7646424052988018
+    },
+    {
+      "image": "32",
+      "loss": 0.8645761609077454,
+      "dice": 0.7329741256211565,
+      "iou": 0.578499729518543,
+      "sensitivity": 0.7140896275411782,
+      "precision": 0.7528845777760395
+    },
+    {
+      "image": "38",
+      "loss": 0.8246233463287354,
+      "dice": 0.7554797695516853,
+      "iou": 0.6070449889589485,
+      "sensitivity": 0.8012431084735049,
+      "precision": 0.7146615717104645
+    },
+    {
+      "image": "39",
+      "loss": 0.8622456789016724,
+      "dice": 0.747610252422151,
+      "iou": 0.5969469598965071,
+      "sensitivity": 0.8138845773952307,
+      "precision": 0.6913165937556182
+    }
+  ],
+  "curve": [
+    {
+      "model": "mobilenet_v2",
+      "fold": 0,
+      "epoch": 1,
+      "stage": "frozen",
+      "train_loss": 1.2876140177249908,
+      "val_loss": 1.245329350233078,
+      "val_dice": 0.6146155134026797
+    },
+    {
+      "model": "mobilenet_v2",
+      "fold": 0,
+      "epoch": 2,
+      "stage": "frozen",
+      "train_loss": 1.1081201632817586,
+      "val_loss": 1.0245248973369598,
+      "val_dice": 0.7033100945280126
+    },
+    {
+      "model": "mobilenet_v2",
+      "fold": 0,
+      "epoch": 3,
+      "stage": "frozen",
+      "train_loss": 0.9954955006639162,
+      "val_loss": 0.9459105879068375,
+      "val_dice": 0.7089138531571437
+    },
+    {
+      "model": "mobilenet_v2",
+      "fold": 0,
+      "epoch": 4,
+      "stage": "fine_tuned",
+      "train_loss": 0.9278509989380836,
+      "val_loss": 0.8805738985538483,
+      "val_dice": 0.7176617689444142
+    },
+    {
+      "model": "mobilenet_v2",
+      "fold": 0,
+      "epoch": 5,
+      "stage": "fine_tuned",
+      "train_loss": 0.9069870114326477,
+      "val_loss": 0.8913806676864624,
+      "val_dice": 0.7307067976760452
+    },
+    {
+      "model": "mobilenet_v2",
+      "fold": 0,
+      "epoch": 6,
+      "stage": "fine_tuned",
+      "train_loss": 0.8766767457127571,
+      "val_loss": 0.8652419447898865,
+      "val_dice": 0.7353924947796111
+    },
+    {
+      "model": "mobilenet_v2",
+      "fold": 0,
+      "epoch": 7,
+      "stage": "fine_tuned",
+      "train_loss": 0.8516280576586723,
+      "val_loss": 0.8935542702674866,
+      "val_dice": 0.7145695289447382
+    },
+    {
+      "model": "mobilenet_v2",
+      "fold": 0,
+      "epoch": 8,
+      "stage": "fine_tuned",
+      "train_loss": 0.8537307033936182,
+      "val_loss": 0.8303427845239639,
+      "val_dice": 0.7443062689599174
+    }
+  ],
+  "train": [
+    "21",
+    "23",
+    "25",
+    "28",
+    "29",
+    "30",
+    "31",
+    "33",
+    "34",
+    "36",
+    "37",
+    "40"
+  ],
+  "validation": [
+    "22",
+    "24",
+    "27",
+    "35"
+  ],
+  "evaluation": [
+    "26",
+    "32",
+    "38",
+    "39"
+  ]
+}
