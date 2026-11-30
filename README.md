@@ -105,7 +105,7 @@ for e in resnet18 mobilenetv2 efficientnet_b0; do for k in 0 1 2 3 4; do python3
 for v in aug pw3 tversky; do for k in 0 1 2 3 4; do python3 src/experiments.py imp --var $v --fold $k; done; done
 python3 src/experiments.py summary                 # Sec. 6.6
 
-# final test evaluation of the final models (needs the 5-fold checkpoints, see Sec. 5)
+# final test evaluation of the final models (needs the release checkpoints, see Sec. 5)
 python3 src/final_eval.py                          # Sec. 6.7
 ```
 
@@ -115,7 +115,16 @@ Settings used in the report: 48 × 48 patches, 8 epochs × 6,400 patches, batch 
 
 * `models/` – the two demo models (final model and scratch U-Net).
 * `results/baseline/checkpoints/` – all 5 fold checkpoints of the scratch U-Net.
-* The 5-fold checkpoints of the pretrained models and of the rubric-8 experiments (13–16 MB each, about 650 MB in total) are not stored in git. They can be regenerated with the commands above; a download link will be added here.
+* The 5-fold checkpoints of the three pretrained models (15 files, 186 MB zipped) are in the GitHub release [v1.0-checkpoints](https://github.com/Lmlonr/drive-vessel-segmentation/releases/tag/v1.0-checkpoints). They are needed by `src/final_eval.py`:
+
+  ```bash
+  curl -LO https://github.com/Lmlonr/drive-vessel-segmentation/releases/download/v1.0-checkpoints/final_checkpoints_pretrained.1.zip
+  unzip final_checkpoints_pretrained.1.zip            # creates pretrained/
+  mkdir -p results/pretrained/checkpoints && mv pretrained/*.pt results/pretrained/checkpoints/ && rmdir pretrained
+  ```
+
+  (The repository is private, so the download needs a GitHub account with access; otherwise download the file from the release page in the browser.)
+* The checkpoints of the rubric-8 experiments are not published; they can be regenerated with the commands above.
 * Every experiment keeps its records in `results/`: fold assignment, per-epoch histories (`*history*.json`), training logs, per-image metrics and summary tables.
 
 ## 6. Repository layout

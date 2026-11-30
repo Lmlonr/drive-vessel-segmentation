@@ -488,7 +488,7 @@ The selected final model is the **U-Net with an ImageNet-pretrained EfficientNet
 |---|---|
 | Source code, dependencies, install and run instructions | `src/`, `requirements.txt` (exact versions in `requirements-lock.txt`), `README.md` |
 | Dataset source, subset, preprocessing, partitions | Sections 3–5.1; `results/folds.json`; inner validation split in `src/validate.py` |
-| Saved final model weights | `models/final_efficientnet_b0.pt`, `models/unet_scratch.pt`; scratch U-Net 5-fold checkpoints in `results/baseline/checkpoints/` |
+| Saved final model weights | `models/final_efficientnet_b0.pt`, `models/unet_scratch.pt`; scratch U-Net 5-fold checkpoints in `results/baseline/checkpoints/`; 5-fold checkpoints of the pretrained models in the GitHub release `v1.0-checkpoints` |
 | Sources of pretrained weights | timm ImageNet-1k weights, links in README Section 3 and Section 5.5 |
 | Report: objective, dataset, CNN architectures, transfer-learning suitability, frozen / fine-tuning experiments, results, error analysis, limitations, conclusion | Sections 1, 3, 5.2–5.5, 6, 8, 9 |
 | Training curves, comparison table, prediction examples | Figures 4 and 8 (curves), Tables 12, 20–21 (comparison), Figures 6, 7 and 10–12 (predictions) |
