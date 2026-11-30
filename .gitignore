@@ -5,3 +5,4 @@ __pycache__/
 weights/
 results/pretrained/checkpoints/
 results/experiments/checkpoints/
+demo_output/
