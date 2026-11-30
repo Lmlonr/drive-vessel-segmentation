@@ -1,0 +1,201 @@
+[unet_raw] fold 0 train=['21', '22', '23']... test=['26', '32', '38', '39']
+    epoch 1/8 loss 1.3022 (29s)
+    epoch 2/8 loss 0.9644 (56s)
+    epoch 3/8 loss 0.6414 (84s)
+    epoch 4/8 loss 0.5042 (111s)
+    epoch 5/8 loss 0.4555 (138s)
+    epoch 6/8 loss 0.4422 (164s)
+    epoch 7/8 loss 0.4326 (190s)
+    epoch 8/8 loss 0.4268 (217s)
+[unet_raw] fold 0 done 224s  dice=0.8010 sens=0.8592 prec=0.7505
+[unet_raw] fold 1 train=['21', '23', '25']... test=['22', '24', '27', '35']
+    epoch 1/8 loss 1.2531 (27s)
+    epoch 2/8 loss 0.8611 (55s)
+    epoch 3/8 loss 0.5715 (82s)
+    epoch 4/8 loss 0.4880 (109s)
+    epoch 5/8 loss 0.4610 (136s)
+    epoch 6/8 loss 0.4452 (162s)
+    epoch 7/8 loss 0.4369 (189s)
+    epoch 8/8 loss 0.4296 (215s)
+[unet_raw] fold 1 done 221s  dice=0.8228 sens=0.7998 prec=0.8487
+[unet_raw] fold 2 train=['22', '23', '24']... test=['21', '30', '34', '40']
+    epoch 1/8 loss 1.2501 (26s)
+    epoch 2/8 loss 0.8741 (52s)
+    epoch 3/8 loss 0.5831 (79s)
+    epoch 4/8 loss 0.4673 (105s)
+    epoch 5/8 loss 0.4316 (132s)
+    epoch 6/8 loss 0.4226 (158s)
+    epoch 7/8 loss 0.4123 (184s)
+    epoch 8/8 loss 0.4032 (211s)
+[unet_raw] fold 2 done 217s  dice=0.7395 sens=0.7405 prec=0.7678
+[unet_raw] fold 3 train=['21', '22', '23']... test=['25', '28', '29', '36']
+    epoch 1/8 loss 1.2311 (26s)
+    epoch 2/8 loss 0.8379 (52s)
+    epoch 3/8 loss 0.5619 (78s)
+    epoch 4/8 loss 0.4790 (103s)
+    epoch 5/8 loss 0.4521 (130s)
+    epoch 6/8 loss 0.4410 (156s)
+    epoch 7/8 loss 0.4269 (181s)
+    epoch 8/8 loss 0.4248 (207s)
+[unet_raw] fold 3 done 213s  dice=0.8054 sens=0.7530 prec=0.8706
+[unet_raw] fold 4 train=['21', '22', '24']... test=['23', '31', '33', '37']
+    epoch 1/8 loss 1.2574 (26s)
+    epoch 2/8 loss 0.8704 (52s)
+    epoch 3/8 loss 0.5696 (78s)
+    epoch 4/8 loss 0.4770 (104s)
+    epoch 5/8 loss 0.4490 (130s)
+    epoch 6/8 loss 0.4384 (157s)
+    epoch 7/8 loss 0.4278 (183s)
+    epoch 8/8 loss 0.4234 (209s)
+[unet_raw] fold 4 done 216s  dice=0.7736 sens=0.8266 prec=0.7387
+[resunet_raw] fold 0 train=['21', '22', '23']... test=['26', '32', '38', '39']
+    epoch 1/8 loss 1.0806 (31s)
+    epoch 2/8 loss 0.6206 (63s)
+    epoch 3/8 loss 0.4957 (95s)
+    epoch 4/8 loss 0.4666 (127s)
+    epoch 5/8 loss 0.4409 (160s)
+    epoch 6/8 loss 0.4351 (192s)
+    epoch 7/8 loss 0.4284 (223s)
+    epoch 8/8 loss 0.4212 (256s)
+[resunet_raw] fold 0 done 263s  dice=0.8016 sens=0.8600 prec=0.7510
+[resunet_raw] fold 1 train=['21', '23', '25']... test=['22', '24', '27', '35']
+    epoch 1/8 loss 1.1157 (32s)
+    epoch 2/8 loss 0.6713 (64s)
+    epoch 3/8 loss 0.5276 (97s)
+    epoch 4/8 loss 0.4823 (130s)
+    epoch 5/8 loss 0.4598 (165s)
+    epoch 6/8 loss 0.4439 (198s)
+    epoch 7/8 loss 0.4354 (231s)
+    epoch 8/8 loss 0.4282 (265s)
+[resunet_raw] fold 1 done 272s  dice=0.8211 sens=0.7934 prec=0.8523
+[resunet_raw] fold 2 train=['22', '23', '24']... test=['21', '30', '34', '40']
+    epoch 1/8 loss 1.0795 (34s)
+    epoch 2/8 loss 0.5897 (67s)
+    epoch 3/8 loss 0.4723 (100s)
+    epoch 4/8 loss 0.4374 (134s)
+    epoch 5/8 loss 0.4215 (166s)
+    epoch 6/8 loss 0.4151 (199s)
+    epoch 7/8 loss 0.4067 (233s)
+    epoch 8/8 loss 0.3990 (266s)
+[resunet_raw] fold 2 done 274s  dice=0.7438 sens=0.7436 prec=0.7763
+[resunet_raw] fold 3 train=['21', '22', '23']... test=['25', '28', '29', '36']
+    epoch 1/8 loss 1.2998 (33s)
+    epoch 2/8 loss 0.8196 (67s)
+    epoch 3/8 loss 0.5498 (100s)
+    epoch 4/8 loss 0.4745 (133s)
+    epoch 5/8 loss 0.4548 (166s)
+    epoch 6/8 loss 0.4407 (199s)
+    epoch 7/8 loss 0.4287 (232s)
+    epoch 8/8 loss 0.4269 (264s)
+[resunet_raw] fold 3 done 272s  dice=0.8051 sens=0.7566 prec=0.8653
+[resunet_raw] fold 4 train=['21', '22', '24']... test=['23', '31', '33', '37']
+    epoch 1/8 loss 1.1836 (34s)
+    epoch 2/8 loss 0.6987 (67s)
+    epoch 3/8 loss 0.5112 (100s)
+    epoch 4/8 loss 0.4662 (134s)
+    epoch 5/8 loss 0.4455 (167s)
+    epoch 6/8 loss 0.4380 (200s)
+    epoch 7/8 loss 0.4255 (232s)
+    epoch 8/8 loss 0.4226 (264s)
+[resunet_raw] fold 4 done 272s  dice=0.7677 sens=0.8265 prec=0.7304
+[unet_clahe] fold 0 train=['21', '22', '23']... test=['26', '32', '38', '39']
+    epoch 1/8 loss 1.2833 (27s)
+    epoch 2/8 loss 0.9650 (53s)
+    epoch 3/8 loss 0.6410 (80s)
+    epoch 4/8 loss 0.5014 (106s)
+    epoch 5/8 loss 0.4571 (133s)
+    epoch 6/8 loss 0.4418 (159s)
+    epoch 7/8 loss 0.4318 (186s)
+    epoch 8/8 loss 0.4277 (214s)
+[unet_clahe] fold 0 done 220s  dice=0.8061 sens=0.8477 prec=0.7696
+[unet_clahe] fold 1 train=['21', '23', '25']... test=['22', '24', '27', '35']
+    epoch 1/8 loss 1.2322 (28s)
+    epoch 2/8 loss 0.8500 (55s)
+    epoch 3/8 loss 0.5661 (82s)
+    epoch 4/8 loss 0.4840 (109s)
+    epoch 5/8 loss 0.4566 (135s)
+    epoch 6/8 loss 0.4404 (162s)
+    epoch 7/8 loss 0.4338 (188s)
+    epoch 8/8 loss 0.4282 (215s)
+[unet_clahe] fold 1 done 222s  dice=0.8235 sens=0.8032 prec=0.8473
+[unet_clahe] fold 2 train=['22', '23', '24']... test=['21', '30', '34', '40']
+    epoch 1/8 loss 1.2228 (28s)
+    epoch 2/8 loss 0.8596 (56s)
+    epoch 3/8 loss 0.5654 (83s)
+    epoch 4/8 loss 0.4642 (111s)
+    epoch 5/8 loss 0.4304 (138s)
+    epoch 6/8 loss 0.4214 (165s)
+    epoch 7/8 loss 0.4121 (191s)
+    epoch 8/8 loss 0.4039 (218s)
+[unet_clahe] fold 2 done 225s  dice=0.7471 sens=0.7487 prec=0.7695
+[unet_clahe] fold 3 train=['21', '22', '23']... test=['25', '28', '29', '36']
+    epoch 1/8 loss 1.2194 (27s)
+    epoch 2/8 loss 0.8621 (54s)
+    epoch 3/8 loss 0.5777 (80s)
+    epoch 4/8 loss 0.4842 (107s)
+    epoch 5/8 loss 0.4537 (134s)
+    epoch 6/8 loss 0.4419 (160s)
+    epoch 7/8 loss 0.4279 (187s)
+    epoch 8/8 loss 0.4263 (215s)
+[unet_clahe] fold 3 done 221s  dice=0.8053 sens=0.7579 prec=0.8628
+[unet_clahe] fold 4 train=['21', '22', '24']... test=['23', '31', '33', '37']
+    epoch 1/8 loss 1.2425 (28s)
+    epoch 2/8 loss 0.8788 (55s)
+    epoch 3/8 loss 0.5803 (82s)
+    epoch 4/8 loss 0.4813 (108s)
+    epoch 5/8 loss 0.4486 (135s)
+    epoch 6/8 loss 0.4384 (161s)
+    epoch 7/8 loss 0.4283 (188s)
+    epoch 8/8 loss 0.4241 (215s)
+[unet_clahe] fold 4 done 221s  dice=0.7743 sens=0.8313 prec=0.7349
+[resunet_clahe] fold 0 train=['21', '22', '23']... test=['26', '32', '38', '39']
+    epoch 1/8 loss 1.0577 (33s)
+    epoch 2/8 loss 0.6145 (67s)
+    epoch 3/8 loss 0.4936 (101s)
+    epoch 4/8 loss 0.4601 (136s)
+    epoch 5/8 loss 0.4405 (170s)
+    epoch 6/8 loss 0.4325 (204s)
+    epoch 7/8 loss 0.4264 (239s)
+    epoch 8/8 loss 0.4208 (273s)
+[resunet_clahe] fold 0 done 281s  dice=0.8043 sens=0.8496 prec=0.7646
+[resunet_clahe] fold 1 train=['21', '23', '25']... test=['22', '24', '27', '35']
+    epoch 1/8 loss 1.0880 (34s)
+    epoch 2/8 loss 0.6576 (68s)
+    epoch 3/8 loss 0.5119 (103s)
+    epoch 4/8 loss 0.4712 (137s)
+    epoch 5/8 loss 0.4517 (170s)
+    epoch 6/8 loss 0.4383 (203s)
+    epoch 7/8 loss 0.4304 (236s)
+    epoch 8/8 loss 0.4242 (270s)
+[resunet_clahe] fold 1 done 277s  dice=0.8226 sens=0.7994 prec=0.8495
+[resunet_clahe] fold 2 train=['22', '23', '24']... test=['21', '30', '34', '40']
+    epoch 1/8 loss 1.0767 (32s)
+    epoch 2/8 loss 0.5848 (65s)
+    epoch 3/8 loss 0.4651 (98s)
+    epoch 4/8 loss 0.4332 (129s)
+    epoch 5/8 loss 0.4187 (160s)
+    epoch 6/8 loss 0.4122 (192s)
+    epoch 7/8 loss 0.4053 (225s)
+    epoch 8/8 loss 0.3977 (257s)
+[resunet_clahe] fold 2 done 264s  dice=0.7465 sens=0.7464 prec=0.7715
+[resunet_clahe] fold 3 train=['21', '22', '23']... test=['25', '28', '29', '36']
+    epoch 1/8 loss 1.2593 (32s)
+    epoch 2/8 loss 0.8147 (62s)
+    epoch 3/8 loss 0.5424 (94s)
+    epoch 4/8 loss 0.4701 (125s)
+    epoch 5/8 loss 0.4497 (157s)
+    epoch 6/8 loss 0.4369 (189s)
+    epoch 7/8 loss 0.4249 (221s)
+    epoch 8/8 loss 0.4237 (254s)
+[resunet_clahe] fold 3 done 261s  dice=0.8063 sens=0.7602 prec=0.8620
+[resunet_clahe] fold 4 train=['21', '22', '24']... test=['23', '31', '33', '37']
+    epoch 1/8 loss 1.1610 (32s)
+    epoch 2/8 loss 0.6939 (62s)
+    epoch 3/8 loss 0.5041 (93s)
+    epoch 4/8 loss 0.4601 (124s)
+    epoch 5/8 loss 0.4419 (156s)
+    epoch 6/8 loss 0.4347 (186s)
+    epoch 7/8 loss 0.4231 (217s)
+    epoch 8/8 loss 0.4205 (249s)
+[resunet_clahe] fold 4 done 256s  dice=0.7651 sens=0.8343 prec=0.7196
+ALL DONE

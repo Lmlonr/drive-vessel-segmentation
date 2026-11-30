@@ -1,0 +1,112 @@
+{
+  "model": "scratch",
+  "fold": 3,
+  "best_val": 0.689494587074989,
+  "best_epoch": 8,
+  "phases": {
+    "scratch": 0.689494587074989
+  },
+  "initial_parity_error": 4.470348358154297e-08,
+  "history": [
+    {
+      "epoch": 1,
+      "stage": "scratch",
+      "train_loss": 1.341507911682129,
+      "validation_dice": 0.06905420579011892
+    },
+    {
+      "epoch": 2,
+      "stage": "scratch",
+      "train_loss": 1.1686099767684937,
+      "validation_dice": 0.5665183500401535
+    },
+    {
+      "epoch": 3,
+      "stage": "scratch",
+      "train_loss": 1.0673638582229614,
+      "validation_dice": 0.5917434837517181
+    },
+    {
+      "epoch": 4,
+      "stage": "scratch",
+      "train_loss": 0.9909255504608154,
+      "validation_dice": 0.5733592293826775
+    },
+    {
+      "epoch": 5,
+      "stage": "scratch",
+      "train_loss": 0.9228014945983887,
+      "validation_dice": 0.6121754033106885
+    },
+    {
+      "epoch": 6,
+      "stage": "scratch",
+      "train_loss": 0.8470732569694519,
+      "validation_dice": 0.6095454867534802
+    },
+    {
+      "epoch": 7,
+      "stage": "scratch",
+      "train_loss": 0.8045325875282288,
+      "validation_dice": 0.6253497226743051
+    },
+    {
+      "epoch": 8,
+      "stage": "scratch",
+      "train_loss": 0.7358725666999817,
+      "validation_dice": 0.689494587074989
+    }
+  ],
+  "keras": [
+    {
+      "image": "25",
+      "dice": 0.6989533054937903,
+      "iou": 0.5372238432680283,
+      "accuracy": 0.9267555704119422
+    },
+    {
+      "image": "28",
+      "dice": 0.7565491880633929,
+      "iou": 0.6084271133211201,
+      "accuracy": 0.9341829171193919
+    },
+    {
+      "image": "29",
+      "dice": 0.7475063352563757,
+      "iou": 0.5968144640551012,
+      "accuracy": 0.9381942641954344
+    },
+    {
+      "image": "36",
+      "dice": 0.7549207602504089,
+      "iou": 0.6063234661291419,
+      "accuracy": 0.9235004423084541
+    }
+  ],
+  "pytorch": [
+    {
+      "image": "25",
+      "dice": 0.7160383055819171,
+      "iou": 0.5576788689996237,
+      "accuracy": 0.9276176317942312
+    },
+    {
+      "image": "28",
+      "dice": 0.7577144309911972,
+      "iou": 0.609935790846998,
+      "accuracy": 0.9329248175535682
+    },
+    {
+      "image": "29",
+      "dice": 0.7253037162492264,
+      "iou": 0.5690012009096251,
+      "accuracy": 0.9257926434940983
+    },
+    {
+      "image": "36",
+      "dice": 0.7548694349315068,
+      "iou": 0.6062572521380377,
+      "accuracy": 0.919354625754235
+    }
+  ]
+}

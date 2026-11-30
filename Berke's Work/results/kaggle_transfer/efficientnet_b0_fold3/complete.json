@@ -1,0 +1,146 @@
+{
+  "model": "efficientnet_b0",
+  "fold": 3,
+  "best_val": 0.6702094215646848,
+  "best_epoch": 5,
+  "phase_peaks": {
+    "frozen": 0.6514282796922048,
+    "fine_tuned": 0.6702094215646848
+  },
+  "parameters": 3999197,
+  "ms": 19.008520900001713,
+  "heldout": [
+    {
+      "image": "25",
+      "loss": 0.9742718935012817,
+      "dice": 0.6910232869424948,
+      "iou": 0.5279110621673353,
+      "sensitivity": 0.6358640727640222,
+      "precision": 0.756661280018039
+    },
+    {
+      "image": "28",
+      "loss": 0.9375700950622559,
+      "dice": 0.723542480655788,
+      "iou": 0.5668363182407452,
+      "sensitivity": 0.7330559781427551,
+      "precision": 0.7142727492739593
+    },
+    {
+      "image": "29",
+      "loss": 0.9800112247467041,
+      "dice": 0.7069058720183796,
+      "iou": 0.5466778146474016,
+      "sensitivity": 0.7543081692984354,
+      "precision": 0.6651090342679128
+    },
+    {
+      "image": "36",
+      "loss": 0.9182942509651184,
+      "dice": 0.7375938822886795,
+      "iou": 0.5842762261211951,
+      "sensitivity": 0.7526195518894214,
+      "precision": 0.7231564290687088
+    }
+  ],
+  "curve": [
+    {
+      "model": "efficientnet_b0",
+      "fold": 3,
+      "epoch": 1,
+      "stage": "frozen",
+      "train_loss": 1.1536541084448497,
+      "val_loss": 1.102535367012024,
+      "val_dice": 0.6514282796922048
+    },
+    {
+      "model": "efficientnet_b0",
+      "fold": 3,
+      "epoch": 2,
+      "stage": "frozen",
+      "train_loss": 0.9775141800443331,
+      "val_loss": 1.0042691826820374,
+      "val_dice": 0.6420518874721135
+    },
+    {
+      "model": "efficientnet_b0",
+      "fold": 3,
+      "epoch": 3,
+      "stage": "frozen",
+      "train_loss": 0.8707137356201807,
+      "val_loss": 0.9769510477781296,
+      "val_dice": 0.5905381905685988
+    },
+    {
+      "model": "efficientnet_b0",
+      "fold": 3,
+      "epoch": 4,
+      "stage": "fine_tuned",
+      "train_loss": 1.0070533528923988,
+      "val_loss": 1.0487176179885864,
+      "val_dice": 0.6499671184470187
+    },
+    {
+      "model": "efficientnet_b0",
+      "fold": 3,
+      "epoch": 5,
+      "stage": "fine_tuned",
+      "train_loss": 0.9718969340125719,
+      "val_loss": 0.9930112212896347,
+      "val_dice": 0.6702094215646848
+    },
+    {
+      "model": "efficientnet_b0",
+      "fold": 3,
+      "epoch": 6,
+      "stage": "fine_tuned",
+      "train_loss": 0.9321582565704981,
+      "val_loss": 0.9987223893404007,
+      "val_dice": 0.6278531110792748
+    },
+    {
+      "model": "efficientnet_b0",
+      "fold": 3,
+      "epoch": 7,
+      "stage": "fine_tuned",
+      "train_loss": 0.906644232571125,
+      "val_loss": 0.9722056984901428,
+      "val_dice": 0.6374377542256222
+    },
+    {
+      "model": "efficientnet_b0",
+      "fold": 3,
+      "epoch": 8,
+      "stage": "fine_tuned",
+      "train_loss": 0.8703233102957407,
+      "val_loss": 0.9391647428274155,
+      "val_dice": 0.6639848613224849
+    }
+  ],
+  "train": [
+    "21",
+    "22",
+    "24",
+    "26",
+    "27",
+    "30",
+    "32",
+    "34",
+    "35",
+    "38",
+    "39",
+    "40"
+  ],
+  "validation": [
+    "23",
+    "31",
+    "33",
+    "37"
+  ],
+  "evaluation": [
+    "25",
+    "28",
+    "29",
+    "36"
+  ]
+}
