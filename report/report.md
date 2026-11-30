@@ -418,6 +418,60 @@ None of the three changes increased the validation Dice. Class weighting and the
 
 The selected final model is the **U-Net with an ImageNet-pretrained EfficientNet-B0 encoder, fully fine-tuned**. Its advantage over the best scratch model is small (+0.010 validation Dice, +0.003 test Dice, not statistically significant, Section 6.5), so the scratch U-Net, with 8 times fewer parameters, remains a strong and cheaper alternative. Among the scratch models, the original baseline configuration stays the best on validation.
 
+## 6.7 Final evaluation on the test set and error analysis
+
+**Procedure.** The final comparison models, their checkpoints and the threshold (0.5) were all fixed on validation data before this evaluation (Sections 6.4–6.6); nothing was changed after looking at the test results. All models are evaluated with exactly the same procedure (`python3 src/final_eval.py`): each of the 20 images is predicted by the model of the fold in which it is a test image, using its best-validation checkpoint and 48 × 48 sliding windows (stride 16). Metrics are computed per image inside the FOV and then averaged over the 20 images; the ± value is the standard deviation over the 5 folds. The task has one foreground class (vessel), so Dice and IoU are reported for the vessel class; pixels outside the FOV are excluded, and background pixels inside the FOV enter only through false positives and specificity. AUC is computed on the pooled probabilities of all test pixels inside the FOV. Inference time is the median time to predict one full 584 × 565 image on the same 4-core CPU (4 threads), with all models measured in turn after a warm-up; repeated measurements varied by about ±25%, so only large differences are meaningful.
+
+| Model | Architecture | Pretrained weights | Training strategy | Key settings |
+|---|---|---|---|---|
+| U-Net (scratch) | U-Net, 3 down-sampling steps, 16–128 channels | none (random init.) | trained from scratch | 1-ch green, 8 epochs, Adam one-cycle 2e-3, BCE + soft Dice |
+| U-Net + ResNet-18 | smp U-Net, 4 levels | ImageNet-1k, timm `resnet18.a1_in1k` | full fine-tuning | 3-ch replicated green, otherwise identical |
+| U-Net + MobileNetV2 | smp U-Net, 4 levels | ImageNet-1k, timm `mobilenetv2_100.ra_in1k` | full fine-tuning | same |
+| U-Net + EfficientNet-B0 | smp U-Net, 4 levels | ImageNet-1k, timm `efficientnet_b0.ra_in1k` | full fine-tuning | same |
+
+*Table 20. Final comparison models (all: 48 × 48 patches, batch 64, best checkpoint by validation Dice, threshold 0.5).*
+
+| Model | Params | Checkpoint | Inference / image | Dice | IoU | Sensitivity | Precision | Specificity | AUC |
+|---|---|---|---|---|---|---|---|---|---|
+| U-Net (scratch) | 0.48 M | 1.9 MB | 1.5 s | 0.7896 ± 0.0307 | 0.6573 ± 0.0366 | 0.7958 | 0.7967 | 0.9709 | 0.9588 |
+| U-Net + ResNet-18 | 3.57 M | 13.7 MB | 2.4 s | 0.7925 ± 0.0260 | 0.6603 ± 0.0319 | 0.7937 | **0.8041** | **0.9721** | 0.9630 |
+| U-Net + MobileNetV2 | 2.27 M | 8.9 MB | 2.4 s | 0.7882 ± 0.0248 | 0.6546 ± 0.0293 | 0.7910 | 0.8011 | 0.9715 | 0.9589 |
+| U-Net + EfficientNet-B0 | 4.08 M | 15.9 MB | 2.0 s | **0.7928 ± 0.0260** | **0.6606 ± 0.0320** | **0.7973** | 0.8019 | 0.9714 | **0.9631** |
+
+*Table 21. Test results of the final models (`results/final/final_comparison.csv`, per image in `results/final/per_image_metrics.csv`).*
+
+| Model | Thin (1–2 px) | Medium (3–4 px) | Thick (≥ 5 px) | Missed vessel pixels that are thin | False positives within 2 px of a vessel |
+|---|---|---|---|---|---|
+| U-Net (scratch) | 0.627 | 0.848 | 0.869 | 53% | 80% |
+| U-Net + ResNet-18 | 0.625 | 0.847 | 0.867 | 53% | 82% |
+| U-Net + MobileNetV2 | 0.624 | 0.845 | 0.861 | 52% | 81% |
+| U-Net + EfficientNet-B0 | 0.637 | 0.852 | 0.865 | 52% | 81% |
+
+*Table 22. Sensitivity by vessel width and location of the errors on the test set.*
+
+**Findings.**
+
+* **The four models are almost equal.** The selected final model, U-Net + EfficientNet-B0, has the highest test Dice (0.793) and IoU (0.661), but its lead over the 8× smaller scratch U-Net is only +0.003 Dice; ResNet-18 is just as good, and MobileNetV2 is slightly *worse* than the scratch model. The paired comparison with the scratch U-Net is not significant after correction for any encoder (Table 13).
+* **The small gain of the pretrained models comes mostly from one image.** On image 34, EfficientNet-B0 and ResNet-18 reach a Dice of 0.59 vs. 0.54 for the scratch U-Net; on the other 19 images the mean difference is below 0.001 (Figure 9). The more complex models therefore do not perform better on typical images.
+* **Cost.** The pretrained models are 5–8.5 times larger and took 1.3–1.6 times longer per image on our CPU. For this task the scratch U-Net gives practically the same accuracy at a much lower cost.
+
+![Per-image test Dice of the four final models; images sorted by the scratch U-Net Dice](../figures/fig9_final_per_image_dice.png)
+
+![Representative test images: best, median and worst image for the final model, with the error maps of the scratch U-Net and the EfficientNet-B0 model. White: correct vessel, red: missed vessel, blue: false positive](../figures/fig7_final_success_failure.png)
+
+**Successes.** On typical images (e.g. image 35, Dice 0.84, and image 38, Dice 0.81) all large and medium vessels are found with correct topology, and most remaining errors are one-pixel shifts along the vessel borders (thin red/blue edges in Figure 7). Seventeen of the 20 images have a Dice between 0.78 and 0.84 for all models.
+
+**Failures.** Two images are clearly harder for every model: **image 34** (Dice 0.54–0.59) shows a large bright atrophic area around the optic disc, and **image 23** (Dice 0.64–0.65) has low contrast and uneven, hazy illumination. These are properties of the images, not of one model: all four models fail on the same images (Figure 9).
+
+![Zoom on three typical difficult regions. Top: bright atrophic area in image 34, where wide vessels with unusual contrast are missed. Middle: optic disc of image 38 with false positives at the disc boundary and between vessels. Bottom: thin vessels near the macula in image 38](../figures/fig8_final_difficult_regions.png)
+
+**Difficult regions and boundaries (Figure 8).**
+
+1. **Unusual background.** In the bright atrophic area of image 34 even wide vessels are missed (large red areas), because their contrast against the very bright, textured background is different from anything in the training patches. The pretrained encoders miss slightly less here, which explains most of their advantage.
+2. **Optic disc.** At the optic disc, where many vessels meet on a bright background, all models produce false positives between and around vessels (blue areas).
+3. **Thin vessels.** Thin vessels (1–2 px) are detected with a sensitivity of only 0.62–0.64 compared with 0.85–0.87 for wider vessels, and they make up 52–53% of all missed vessel pixels although they are only 30% of the vessel pixels. Many of them are faint, low-contrast branches near the macula and in the periphery.
+4. **Vessel borders.** About 80% of all false-positive pixels lie within 2 px of a reference vessel, i.e. they are border errors (vessels drawn slightly too wide or shifted) rather than false detections in the background. For 1–2 px vessels, a one-pixel shift counts as both a miss and a false positive, which partly reflects the uncertainty of the manual annotation at vessel borders.
+
 # 7. Limitations
 
 * Only 20 images are available (4 per fold), so differences below about 0.01 Dice cannot be resolved.
@@ -429,4 +483,4 @@ The selected final model is the **U-Net with an ImageNet-pretrained EfficientNet
 
 # 8. Conclusion
 
-With image-level cross-validation on DRIVE, the patch-based U-Net reaches a Dice of about 0.79. The residual U-Net and CLAHE preprocessing did not change this in a meaningful way; CLAHE gave only a small gain in AUC and in thin-vessel sensitivity. ImageNet-pretrained encoders (ResNet-18, MobileNetV2, EfficientNet-B0) learn faster than the scratch baseline but improve the final test Dice only slightly (at most +0.003, 0.793 vs. 0.790), which is not statistically significant. Freezing the encoder first and fine-tuning only its later blocks was worse than full fine-tuning within the same 8-epoch budget, and class weighting or a Tversky loss raised thin-vessel sensitivity (up to 0.69 from 0.63) at the cost of precision and Dice. Selected on validation Dice, the final model is the U-Net with a fully fine-tuned EfficientNet-B0 encoder, with the scratch U-Net as a nearly equal, much smaller alternative. Narrow vessels remain the main weakness of all models: they are under a third of the vessel pixels but over half of the missed ones.
+With image-level cross-validation on DRIVE, the patch-based U-Net reaches a Dice of about 0.79. The residual U-Net and CLAHE preprocessing did not change this in a meaningful way; CLAHE gave only a small gain in AUC and in thin-vessel sensitivity. ImageNet-pretrained encoders (ResNet-18, MobileNetV2, EfficientNet-B0) learn faster than the scratch baseline but improve the final test Dice only slightly (at most +0.003, 0.793 vs. 0.790), which is not statistically significant. Freezing the encoder first and fine-tuning only its later blocks was worse than full fine-tuning within the same 8-epoch budget, and class weighting or a Tversky loss raised thin-vessel sensitivity (up to 0.69 from 0.63) at the cost of precision and Dice. Selected on validation Dice, the final model is the U-Net with a fully fine-tuned EfficientNet-B0 encoder, with the scratch U-Net as a nearly equal, much smaller alternative. On the held-out test images the final model reaches a Dice of 0.793 and an IoU of 0.661; its small advantage over the scratch U-Net (Dice 0.790, IoU 0.657) comes almost entirely from one difficult image, while it is 8.5 times larger and about 1.3 times slower, so in practice the scratch U-Net is the better trade-off. Narrow vessels remain the main weakness of all models: they are under a third of the vessel pixels but over half of the missed ones.
